@@ -10,8 +10,10 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | URL | Purpose |
 | --- | --- |
 | `/privacy/` | Directory of audited app policies |
-| `/privacy/hexonica/` | Hexonica privacy policy (English) |
-| `/privacy/hexonica/ru.html` | Hexonica privacy policy (Russian) |
+| `/privacy/hexonica/` | Hexonica RuStore / Ads-era policy (English) |
+| `/privacy/hexonica/ru.html` | Hexonica RuStore / Ads-era policy (Russian) |
+| `/privacy/hexonica/googleplay/` | Hexonica Google Play No Ads policy (English) |
+| `/privacy/hexonica/googleplay/ru.html` | Hexonica Google Play No Ads policy (Russian) |
 
 Do **not** add placeholder policies for apps whose data collection has not been audited.
 
