@@ -71,6 +71,8 @@ jobs:
           test -f dist/privacy/hexonica/ru.html
           test -f dist/privacy/hexonica/googleplay/index.html
           test -f dist/privacy/hexonica/googleplay/ru.html
+          test -f dist/privacy/shiftcalendar/index.html
+          test -f dist/privacy/shiftcalendar/ru.html
           test -f dist/privacy/privacy.css
           test -f dist/privacy/fonts/manrope-latin-400-normal.woff2
           test -d dist/assets
@@ -228,6 +230,8 @@ jobs:
           check '/privacy/hexonica/ru.html'
           check '/privacy/hexonica/googleplay/'
           check '/privacy/hexonica/googleplay/ru.html'
+          check '/privacy/shiftcalendar/'
+          check '/privacy/shiftcalendar/ru.html'
           check '/privacy/privacy.css'
           # Soft signal for fonts / footer (fail if CSS check already failed).
           check '/privacy/fonts/manrope-latin-400-normal.woff2'
