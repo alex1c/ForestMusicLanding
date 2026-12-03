@@ -54,7 +54,7 @@
 			<p class="meta">
 				App <strong>Shift Calendar</strong> / «Мой график смен»<br />
 				Package: <code>com.calculatorplatform.shiftcalendar</code><br />
-				Effective date: 1 December 2026<br />
+				Effective date: 3 December 2026<br />
 				Applies to RuStore and Google Play releases of this app, where published.
 			</p>
 			<p class="langs" aria-label="Language">
@@ -157,26 +157,34 @@
 			</section>
 
 			<section class="policy-section">
-				<h2>7. Optional advertising — Yandex Mobile Ads</h2>
+				<h2>7. Advertising — Yandex Mobile Ads</h2>
 				<p>
-					If you allow advertising, the app uses
+					The free app is monetized with
 					<a href="https://yandex.ru/dev/mobile-ads/" rel="noopener noreferrer" target="_blank">Yandex Mobile Ads</a>
-					to show banners and occasional interstitial ads. RuStore and Google Play use
+					(banners and occasional interstitial ads). RuStore and Google Play use
 					separate ad unit IDs. Current monetization demand is Yandex-only; the app does
-					not integrate Google AdMob ad serving.
+					<strong>not</strong> integrate Google AdMob ad serving and does
+					<strong>not</strong> activate Google UMP.
 				</p>
 				<p>
 					According to Yandex Mobile Ads documentation, the SDK may process device or
-					other identifiers (including Advertising ID when the platform allows) for
-					advertising. We do not invent vendor retention periods — see Yandex’s current
-					privacy materials.
+					other identifiers (including Advertising ID when the platform allows),
+					IP addresses, and ad interaction / diagnostics data for advertising.
+					We do not invent vendor retention periods — see Yandex’s current
+					privacy materials. Refusing <strong>personalization</strong> (where that
+					control is shown) sets Yandex <code>setUserConsent(false)</code> but does
+					<strong>not</strong> mean all advertising processing stops: Yandex may still
+					serve non-personalized ads under its documented bases (including legitimate
+					interest where applicable). This policy does
+					<strong>not</strong> claim that SDK processing after personalization refusal
+					is consent-free.
 				</p>
 				<p>
-					Denying advertising stops in-app ad requests and sets the SDK user-consent
-					flag to false on launch. Turning off application analytics does
-					<strong>not</strong> guarantee that the advertising SDK emits zero vendor
-					telemetry: Yandex Mobile Ads embeds AppMetrica components for ad diagnostics
-					that are separate from optional application analytics.
+					There is <strong>no voluntary global “disable all ads”</strong> switch.
+					Turning off application analytics does
+					<strong>not</strong> stop ads. Yandex Mobile Ads may embed AppMetrica
+					components for ad diagnostics that are separate from optional application
+					analytics.
 				</p>
 			</section>
 
@@ -193,23 +201,48 @@
 			</section>
 
 			<section class="policy-section">
-				<h2>9. Consent model</h2>
+				<h2>9. Consent model and regional signals</h2>
 				<p>
-					Optional advertising and application analytics use
-					<strong>independent</strong> durable choices stored on the device.
-					The in-app consent UI is a <strong>first-party purpose gate</strong>, not a
+					Application analytics uses an <strong>independent</strong> durable choice
+					stored on the device. Personalization / interest-based advertising consent
+					(where required by the regional mode) is also first-party and independent of
+					analytics. The in-app UI is a <strong>first-party purpose gate</strong>, not a
 					Google-certified / IAB-registered CMP.
 				</p>
 				<p>
-					For the <strong>current Yandex-only</strong> advertising configuration, this
-					first-party gate plus Yandex <code>setUserConsent</code> is the mechanism we
-					ship. If Google advertising products (for example AdMob / Ad Manager) are
-					added later for personalized ads in regions where Google’s User Consent Policy
-					applies, additional consent tooling may be required before enabling that demand.
+					On <strong>Google Play</strong> builds, the app may briefly read the Play
+					Billing Library <code>countryCode</code> (account country) in memory only to
+					choose which consent / notice UI to show. That value is
+					<strong>not</strong> persisted, not sent in application analytics events, and
+					is <strong>not</strong> a claim of physical location or legal jurisdiction.
+					UNKNOWN country falls back to an availability-first path (ads may still be
+					requested; personalization is not assumed). RuStore builds do not use Play
+					Billing country.
 				</p>
 				<p>
-					Declining optional processing does not block core calendar, PDF, backup or
-					widget features.
+					For the <strong>current Yandex-only</strong> advertising configuration, this
+					first-party gate plus honest Yandex <code>setUserConsent</code> is the
+					mechanism we ship. If Google advertising products (for example AdMob /
+					Ad Manager) are added later for personalized ads in regions where Google’s
+					User Consent Policy applies, additional consent tooling may be required before
+					enabling that demand.
+				</p>
+				<p>
+					Declining analytics or personalization does not block core calendar, PDF,
+					backup or widget features.
+				</p>
+			</section>
+
+			<section class="policy-section">
+				<h2>9a. Application analytics events (when enabled)</h2>
+				<p>
+					When application analytics is allowed, AppMetrica may receive coarse allowlisted
+					events (for example app opens, feature toggles, and advertising
+					<strong>lifecycle</strong> names such as banner/interstitial requested, loaded,
+					shown, impression, dismissed, failed, or retry). Properties are limited to
+					enums such as store, format, placement, trigger, outcome, retry attempt and
+					error category. Schedule contents, salary amounts, notes, profile names and
+					Play <code>countryCode</code> are not sent in these custom events.
 				</p>
 			</section>
 
