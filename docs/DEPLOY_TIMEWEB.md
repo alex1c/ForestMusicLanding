@@ -97,6 +97,8 @@ Local equivalent is intentionally not automated; production goes through GHA.
    - `/privacy/hexonica/ru.html`
    - `/privacy/shiftcalendar/`
    - `/privacy/shiftcalendar/ru.html`
+   - `/privacy/knitcounter/`
+   - `/privacy/knitcounter/ru.html`
    - `/privacy/privacy.css`
    - plus font + logo smoke checks
 
