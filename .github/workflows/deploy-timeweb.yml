@@ -75,6 +75,8 @@ jobs:
           test -f dist/privacy/shiftcalendar/ru.html
           test -f dist/privacy/knitcounter/index.html
           test -f dist/privacy/knitcounter/ru.html
+          test -f dist/privacy/morse-trainer/index.html
+          test -f dist/privacy/morse-trainer/ru.html
           test -f dist/privacy/privacy.css
           test -f dist/privacy/fonts/manrope-latin-400-normal.woff2
           test -d dist/assets
@@ -236,6 +238,9 @@ jobs:
           check '/privacy/shiftcalendar/ru.html'
           check '/privacy/knitcounter/'
           check '/privacy/knitcounter/ru.html'
+          check '/privacy/morse-trainer/'
+          check '/privacy/morse-trainer'
+          check '/privacy/morse-trainer/ru.html'
           check '/privacy/privacy.css'
           # Soft signal for fonts / footer (fail if CSS check already failed).
           check '/privacy/fonts/manrope-latin-400-normal.woff2'

@@ -134,6 +134,8 @@ SPA fallback (`.htaccess`) не требуется: сайт одностран�
 | `/privacy/hexonica/ru.html` | Гексоника (RU) |
 | `/privacy/knitcounter/` | Вязальня / Knit Counter (EN) |
 | `/privacy/knitcounter/ru.html` | Вязальня / Knit Counter (RU) |
+| `/privacy/morse-trainer/` | Морзе-тренер / Morse Trainer (EN) |
+| `/privacy/morse-trainer/ru.html` | Морзе-тренер / Morse Trainer (RU) |
 
 Как добавить ещё одно приложение: см. [`public/privacy/README.md`](./public/privacy/README.md).
 Не публиковать заглушки для неаудированных приложений.
