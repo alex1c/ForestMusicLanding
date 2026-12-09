@@ -22,6 +22,17 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | `/privacy/morse-trainer/ru.html` | Морзе-тренер / Morse Trainer (Russian) |
 | `/privacy/tile/` | Tile Calculator / Калькулятор плитки (English) |
 | `/privacy/tile/ru.html` | Калькулятор плитки / Tile Calculator (Russian) |
+| `/privacy/foundation/` | Concrete & Rebar Calculator / Калькулятор фундамента (English; canonical for Google Play) |
+| `/privacy/foundation/ru.html` | Калькулятор фундамента (Russian; preferred for RuStore) |
+| `/privacy/foundation/hi.html` | Foundation Calculator (Hindi) |
+| `/privacy/foundation/es.html` | Foundation Calculator (Spanish) |
+| `/privacy/foundation/pt-BR.html` | Foundation Calculator (Brazilian Portuguese) |
+| `/privacy/foundation/de.html` | Foundation Calculator (German) |
+| `/privacy/foundation/fr.html` | Foundation Calculator (French) |
+| `/privacy/foundation/id.html` | Foundation Calculator (Indonesian) |
+| `/privacy/foundation/tr.html` | Foundation Calculator (Turkish) |
+| `/privacy/foundation/pl.html` | Foundation Calculator (Polish) |
+| `/privacy/foundation/it.html` | Foundation Calculator (Italian) |
 
 Do **not** add placeholder policies for apps whose data collection has not been audited.
 

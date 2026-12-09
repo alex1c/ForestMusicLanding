@@ -77,6 +77,17 @@ jobs:
           test -f dist/privacy/knitcounter/ru.html
           test -f dist/privacy/morse-trainer/index.html
           test -f dist/privacy/morse-trainer/ru.html
+          test -f dist/privacy/foundation/index.html
+          test -f dist/privacy/foundation/ru.html
+          test -f dist/privacy/foundation/hi.html
+          test -f dist/privacy/foundation/es.html
+          test -f dist/privacy/foundation/pt-BR.html
+          test -f dist/privacy/foundation/de.html
+          test -f dist/privacy/foundation/fr.html
+          test -f dist/privacy/foundation/id.html
+          test -f dist/privacy/foundation/tr.html
+          test -f dist/privacy/foundation/pl.html
+          test -f dist/privacy/foundation/it.html
           test -f dist/privacy/privacy.css
           test -f dist/privacy/fonts/manrope-latin-400-normal.woff2
           test -d dist/assets
@@ -241,6 +252,17 @@ jobs:
           check '/privacy/morse-trainer/'
           check '/privacy/morse-trainer'
           check '/privacy/morse-trainer/ru.html'
+          check '/privacy/foundation/'
+          check '/privacy/foundation/ru.html'
+          check '/privacy/foundation/hi.html'
+          check '/privacy/foundation/es.html'
+          check '/privacy/foundation/pt-BR.html'
+          check '/privacy/foundation/de.html'
+          check '/privacy/foundation/fr.html'
+          check '/privacy/foundation/id.html'
+          check '/privacy/foundation/tr.html'
+          check '/privacy/foundation/pl.html'
+          check '/privacy/foundation/it.html'
           check '/privacy/privacy.css'
           # Soft signal for fonts / footer (fail if CSS check already failed).
           check '/privacy/fonts/manrope-latin-400-normal.woff2'
