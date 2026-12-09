@@ -20,6 +20,8 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | `/privacy/knitcounter/ru.html` | Вязальня / Knit Counter (Russian) |
 | `/privacy/morse-trainer/` | Morse Trainer / Морзе-тренер (English) |
 | `/privacy/morse-trainer/ru.html` | Морзе-тренер / Morse Trainer (Russian) |
+| `/privacy/tile/` | Tile Calculator / Калькулятор плитки (English) |
+| `/privacy/tile/ru.html` | Калькулятор плитки / Tile Calculator (Russian) |
 
 Do **not** add placeholder policies for apps whose data collection has not been audited.
 
