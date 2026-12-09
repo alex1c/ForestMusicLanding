@@ -22,6 +22,8 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | `/privacy/morse-trainer/ru.html` | Морзе-тренер / Morse Trainer (Russian) |
 | `/privacy/tile/` | Tile Calculator / Калькулятор плитки (English) |
 | `/privacy/tile/ru.html` | Калькулятор плитки / Tile Calculator (Russian) |
+| `/privacy/tile/googleplay/` | Tile Calculator — Google Play profile (English) |
+| `/privacy/tile/googleplay/ru.html` | Калькулятор плитки — Google Play profile (Russian) |
 | `/privacy/foundation/` | Concrete & Rebar Calculator / Калькулятор фундамента (English; canonical for Google Play) |
 | `/privacy/foundation/ru.html` | Калькулятор фундамента (Russian; preferred for RuStore) |
 | `/privacy/foundation/hi.html` | Foundation Calculator (Hindi) |
