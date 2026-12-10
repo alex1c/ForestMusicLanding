@@ -105,10 +105,12 @@
 				</p>
 				<ul>
 					<li>
-						<strong>Personalization:</strong> off by default (<code>setUserConsent(false)</code>) —
-						ads are then non-personalized. You can allow personalized ads in
-						<strong>Settings → Privacy</strong> and withdraw at any time. Personalization stays off
-						for everyone until you do, including in the EEA, UK and Switzerland.
+						<strong>Personalization:</strong> <strong>on</strong> by default
+						(<code>setUserConsent(true)</code>) in the United States and in countries without a
+						consent requirement (opt-out, see section 7); <strong>off</strong>
+						(<code>setUserConsent(false)</code>, non-personalized ads) in the EEA, UK, Switzerland,
+						Brazil and when the country is unknown, until you allow it. You can change this at any
+						time in <strong>Settings → Privacy</strong>; a refusal you made is remembered.
 					</li>
 					<li>
 						Refusing personalization does <strong>not</strong> turn ads off.
@@ -123,8 +125,9 @@
 				<h2>6. Analytics (AppMetrica)</h2>
 				<p>
 					Anonymous, categorical events (app open, calculation steps, ad lifecycle) and crash /
-					diagnostic information via Yandex AppMetrica, <strong>only if you allow analytics</strong>
-					in Settings → Privacy. Nothing is sent before then, in every region. No dimensions,
+					diagnostic information via Yandex AppMetrica, <strong>unless analytics is off for your
+					region or you switch it off</strong> in Settings → Privacy (off by default in the
+					EEA/UK/Switzerland/Brazil and when the country is unknown; see section 7). No dimensions,
 					prices or other calculation content are sent.
 				</p>
 			</section>
@@ -132,13 +135,38 @@
 			<section class="policy-section">
 				<h2>7. Regions</h2>
 				<p>
-					The app does not determine your country (no GPS, language, currency, SIM or IP lookup).
-					The same privacy-protective defaults apply to everyone on Google Play: personalization
-					and analytics are <strong>off</strong> until you allow them in Settings → Privacy, so no
-					consent-based processing starts without your choice in the EEA, UK or Switzerland either.
-					Ads are not switched off by any choice. If a future version detects these regions, it
-					will additionally show a first-launch consent dialog there.
+					On Google Play the app reads <strong>only the country of your Google Play account</strong>
+					through the Google Play Billing library (<code>getBillingConfigAsync</code>). It is used
+					once at startup, only to choose the correct privacy defaults, is kept in memory only, is
+					never stored, logged or sent to us or to any third party, and is not used to build profiles
+					or to target or track advertising. The app does not use GPS, IP address, language, currency
+					or SIM to determine your region, and it sells nothing (no purchases or subscriptions). If
+					the country cannot be read (for example no Google Play services), the app uses the
+					protective default below and keeps working normally.
 				</p>
+				<ul>
+					<li>
+						<strong>EEA, UK, Switzerland (and Brazil):</strong> a first-launch dialog asks about
+						personalized advertising and analytics. Both stay <strong>off</strong> until you allow them
+						in the dialog or in Settings → Privacy. Ads are shown regardless, in non-personalized
+						form until you allow personalization.
+					</li>
+					<li>
+						<strong>United States:</strong> personalized advertising and analytics are
+						<strong>on</strong> by default and you can switch them off at any time in
+						Settings → Privacy (opt-out).
+					</li>
+					<li>
+						<strong>Other countries:</strong> analytics and personalized advertising are
+						<strong>on</strong> by default, because no consent requirement applies there; you can
+						switch either off at any time in Settings → Privacy, and your choice is remembered.
+					</li>
+					<li>
+						<strong>Country unknown:</strong> personalization and analytics stay <strong>off</strong>
+						until you allow them in Settings → Privacy.
+					</li>
+				</ul>
+				<p>Ads are not switched off by any of these choices.</p>
 			</section>
 
 			<section class="policy-section">
@@ -146,7 +174,8 @@
 				<p>
 					You may ask to access, delete or stop sharing/sale of personal information (including for
 					cross-context behavioral advertising). We do not sell calculation data. Personalized
-					advertising is off by default; to exercise rights email
+					advertising can be switched off in Settings → Privacy (it is on by default except in the
+					EEA/UK/Switzerland/Brazil and when the country is unknown); to exercise rights email
 					<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>. We respond within
 					the period required by applicable law.
 				</p>
