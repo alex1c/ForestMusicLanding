@@ -6,7 +6,7 @@
 	<title>Privacy Policy — Tile Calculator (Google Play) | ForestMusic</title>
 	<meta
 		name="description"
-		content="Google Play privacy policy for Tile Calculator (com.calculatorplatform.tile): on-device calculation parameters, PDF and Share, regional consent modes. Production ads and analytics are disabled in the current Play build."
+		content="Google Play privacy policy for Tile Calculator (com.calculatorplatform.tile): on-device calculations, PDF and Share, Yandex ads with personalization and analytics only after your consent, location always disabled."
 	/>
 	<link rel="canonical" href="https://forest-music.ru/privacy/tile/googleplay/" />
 	<link rel="alternate" hreflang="en" href="https://forest-music.ru/privacy/tile/googleplay/" />
@@ -19,6 +19,10 @@
 	<meta property="og:url" content="https://forest-music.ru/privacy/tile/googleplay/" />
 	<meta property="og:site_name" content="ForestMusic" />
 	<meta property="og:title" content="Privacy Policy — Tile Calculator (Google Play) | ForestMusic" />
+	<meta
+		property="og:description"
+		content="Tile Calculator on Google Play: on-device calculations, ads with personalization and analytics only after consent, location always disabled."
+	/>
 	<meta property="og:image" content="https://forest-music.ru/og-image.png" />
 	<link rel="icon" href="/favicon.ico" sizes="any" />
 	<link rel="icon" type="image/png" href="/favicon.png" />
@@ -50,7 +54,7 @@
 				App <strong>Tile Calculator</strong> («Калькулятор плитки»)<br />
 				Package: <code>com.calculatorplatform.tile</code><br />
 				Channel: <strong>Google Play</strong> (separate from the RuStore policy)<br />
-				Effective on Google Play publication.
+				Document version <strong>GP-2.0</strong> · Effective 9 December 2026
 			</p>
 			<p class="langs" aria-label="Language">
 				<strong>EN</strong>
@@ -64,10 +68,6 @@
 					Website: <a href="https://forest-music.ru">https://forest-music.ru</a><br />
 					Privacy / support / deletion: <a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>
 				</p>
-				<p class="note">
-					The RuStore policy describes active ads and analytics. In the current Google Play
-					build, production ads and production AppMetrica are disabled by app gates.
-				</p>
 			</section>
 
 			<section class="policy-section">
@@ -75,7 +75,7 @@
 				<ul>
 					<li>last calculation form (surface, dimensions, tile, layout, reserve, packaging, price);</li>
 					<li>display settings (language, metric/imperial, currency);</li>
-					<li>your consent decisions;</li>
+					<li>your privacy choices;</li>
 					<li>an exported report file (text/PDF) in the app cache.</li>
 				</ul>
 				<p>No account, no ForestMusic cloud sync. Calculation content is not uploaded to ForestMusic servers.</p>
@@ -83,71 +83,102 @@
 
 			<section class="policy-section">
 				<h2>3. PDF and Share</h2>
-				<p>Text and PDF are generated on device and handed only to the app you choose via the system Share Sheet.</p>
+				<p>Text and PDF are generated on the device and handed only to the app you choose via the system Share Sheet.</p>
 			</section>
 
 			<section class="policy-section">
-				<h2>4. What the app does not collect</h2>
+				<h2>4. Location</h2>
 				<p>
-					No contacts, SMS, camera, microphone or <strong>location</strong>. No location permission
-					is declared; GPS/Wi-Fi/cellular coordinates are not read.
+					The app does not request or read location, contacts, SMS, camera or microphone. Ads are
+					always told that location use is not permitted (<code>setLocationConsent(false)</code>).
 				</p>
 			</section>
 
 
 			<section class="policy-section">
-				<h2>5. Advertising (Yandex Mobile Ads 8.7.0)</h2>
+				<h2>5. Advertising (Yandex Mobile Ads)</h2>
 				<p>
-					<strong>Current Google Play build: production ads are OFF.</strong> The ads SDK is
-					compiled in, but a gate blocks production initialization and requests. QA builds use
-					Yandex demo units only. When enabled, a sticky banner and limited interstitial appear;
-					personalization follows <code>setUserConsent</code> and location is always disabled via
-					<code>setLocationConsent(false)</code>. Turning ads off via a gate does not prove the
-					SDK processes no technical data in other configurations.
+					The free app is supported by ads from the Yandex Advertising Network: a sticky banner
+					and limited fullscreen ads at natural points (at most one per 90 seconds, two per
+					session; the first calculation is ad-free). The SDK may process the advertising ID,
+					IP address, device and app information and ad events (Yandex Ads privacy policy).
 				</p>
+				<ul>
+					<li>
+						<strong>Personalization:</strong> off by default (<code>setUserConsent(false)</code>) —
+						ads are then non-personalized. You can allow personalized ads in
+						<strong>Settings → Privacy</strong> and withdraw at any time. Personalization stays off
+						for everyone until you do, including in the EEA, UK and Switzerland.
+					</li>
+					<li>
+						Refusing personalization does <strong>not</strong> turn ads off.
+						<code>setUserConsent(false)</code> limits the use of data for ad selection; it does not
+						prove that no technical data is processed.
+					</li>
+					<li>Reset or opt out of the advertising ID in Android settings (Ads).</li>
+				</ul>
 			</section>
 
 			<section class="policy-section">
 				<h2>6. Analytics (AppMetrica)</h2>
 				<p>
-					<strong>Current Google Play build: production AppMetrica is OFF.</strong> When enabled,
-					events are categorical (no exact dimensions, prices or calculation content).
+					Anonymous, categorical events (app open, calculation steps, ad lifecycle) and crash /
+					diagnostic information via Yandex AppMetrica, <strong>only if you allow analytics</strong>
+					in Settings → Privacy. Nothing is sent before then, in every region. No dimensions,
+					prices or other calculation content are sent.
 				</p>
 			</section>
 
 			<section class="policy-section">
-				<h2>7. Regional modes and consent</h2>
+				<h2>7. Regions</h2>
 				<p>
-					Region is not derived from GPS, language or currency. Play without Billing Country
-					resolves to UNKNOWN (restricted). Three independent purposes: ads availability,
-					analytics, personalization. Refusing personalization does not stop lawful ads.
-					Consent can be revoked in Settings → Privacy; <code>setUserConsent(false)</code> is an
-					honest default, not proof of consent-free processing.
+					The app does not determine your country (no GPS, language, currency, SIM or IP lookup).
+					The same privacy-protective defaults apply to everyone on Google Play: personalization
+					and analytics are <strong>off</strong> until you allow them in Settings → Privacy, so no
+					consent-based processing starts without your choice in the EEA, UK or Switzerland either.
+					Ads are not switched off by any choice. If a future version detects these regions, it
+					will additionally show a first-launch consent dialog there.
 				</p>
 			</section>
 
 			<section class="policy-section">
-				<h2>8. Third-party sharing</h2>
-				<p>The developer does not sell calculation data. The Share Sheet transfers files only to the chosen app.</p>
-			</section>
-
-			<section class="policy-section">
-				<h2>9. Storage and deletion</h2>
+				<h2>8. Your rights (US states and elsewhere)</h2>
 				<p>
-					Local data until you clear app data or uninstall. For data processed by Yandex (when
-					enabled), email <a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>;
-					the developer cannot purge Yandex backends directly.
+					You may ask to access, delete or stop sharing/sale of personal information (including for
+					cross-context behavioral advertising). We do not sell calculation data. Personalized
+					advertising is off by default; to exercise rights email
+					<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>. We respond within
+					the period required by applicable law.
 				</p>
 			</section>
 
 			<section class="policy-section">
-				<h2>10. Children</h2>
-				<p>General-audience utility; not aimed at children. No subscriptions, no in-app purchases.</p>
+				<h2>9. Third parties</h2>
+				<p>
+					Yandex (ads, AppMetrica). See
+					<a href="https://yandex.com/legal/international_ads_privacy_policy/en/" rel="noopener noreferrer" target="_blank">Yandex ads privacy policy</a> and
+					<a href="https://yandex.com/legal/metrica_termsofuse/en/" rel="noopener noreferrer" target="_blank">AppMetrica terms</a>.
+					The Share Sheet transfers files only to the app you choose.
+				</p>
 			</section>
 
 			<section class="policy-section">
-				<h2>11. Changes</h2>
-				<p>The effective date is updated at this URL. Material changes (enabling Play ads or analytics) are published here before the store release.</p>
+				<h2>10. Storage and deletion</h2>
+				<p>
+					Local data stays until you clear app data or uninstall. For data held by Yandex, email
+					<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>; we route requests
+					to Yandex channels — the developer cannot purge Yandex backends directly.
+				</p>
+			</section>
+
+			<section class="policy-section">
+				<h2>11. Children</h2>
+				<p>General-audience utility, not directed to children. No accounts, subscriptions or purchases.</p>
+			</section>
+
+			<section class="policy-section">
+				<h2>12. Changes</h2>
+				<p>The effective date changes at this URL; material changes are published before release.</p>
 			</section>
 		</div>
 	</main>
