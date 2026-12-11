@@ -24,6 +24,10 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | `/privacy/tile/ru.html` | Калькулятор плитки / Tile Calculator (Russian) |
 | `/privacy/tile/googleplay/` | Tile Calculator — Google Play profile (English) |
 | `/privacy/tile/googleplay/ru.html` | Калькулятор плитки — Google Play profile (Russian) |
+| `/privacy/wallpaper/` | Wallpaper Calculator / Калькулятор обоев — RuStore profile v1.1 (English) |
+| `/privacy/wallpaper/ru.html` | Калькулятор обоев — RuStore profile v1.1 (Russian) |
+| `/privacy/wallpaper/googleplay/` | Wallpaper Calculator — Google Play profile v1.1 (English) |
+| `/privacy/wallpaper/googleplay/ru.html` | Калькулятор обоев — Google Play profile v1.1 (Russian) |
 | `/privacy/foundation/` | Concrete & Rebar Calculator / Калькулятор фундамента (English; canonical for Google Play) |
 | `/privacy/foundation/ru.html` | Калькулятор фундамента (Russian; preferred for RuStore) |
 | `/privacy/foundation/hi.html` | Foundation Calculator (Hindi) |
