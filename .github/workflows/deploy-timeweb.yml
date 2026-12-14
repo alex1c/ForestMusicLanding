@@ -16,7 +16,7 @@ on:
         required: true
         type: string
       scope:
-        description: 'Deploy the full site or only two selected Hexonica privacy files'
+        description: 'Deploy the full site or only the selected privacy files'
         required: true
         type: choice
         default: site
@@ -24,6 +24,7 @@ on:
           - site
           - hexonica-ads-privacy
           - hexonica-rustore-privacy
+          - autojournal-privacy
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -223,6 +224,13 @@ jobs:
               'privacy/hexonica/ru.html') "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=hexonica-rustore-privacy (two files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'autojournal-privacy' ]; then
+            FILE_LIST='.github/deploy/autojournal-privacy-files.txt'
+            diff -u <(printf '%s\n' \
+              'privacy/autojournal/index.html' \
+              'privacy/autojournal/ru.html') "${FILE_LIST}"
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=autojournal-privacy (two files only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -256,12 +264,27 @@ jobs:
               exit 1
             fi
           fi
+          if [ "${DEPLOY_SCOPE}" = 'autojournal-privacy' ]; then
+            if grep -vEx 'privacy/|privacy/autojournal/|privacy/autojournal/(index|ru)\.html' rsync-dry-run.txt; then
+              echo 'ERROR: scoped dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
           echo "exclude_check=OK"
           rsync "${RSYNC_OPTS[@]}" \
             -e "${RSYNC_RSH}" \
             ./dist/ \
             "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}:${DEPLOY_DEST_PATH}/"
           echo "rsync=OK"
+
+      - name: Verify deployed Auto Journal pages against the build
+        if: inputs.scope == 'autojournal-privacy'
+        run: |
+          set -euo pipefail
+          for page in index.html ru.html; do
+            url="${PUBLIC_BASE_URL}/privacy/autojournal/${page#index.html}"
+            curl -fsS --max-time 30 --retry 2 "$url" | cmp - "dist/privacy/autojournal/$page"
+          done
 
       - name: Post-deploy HTTP checks
         run: |

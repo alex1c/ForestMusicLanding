@@ -1,0 +1,2 @@
+privacy/autojournal/index.html
+privacy/autojournal/ru.html
