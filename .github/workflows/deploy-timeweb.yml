@@ -16,13 +16,14 @@ on:
         required: true
         type: string
       scope:
-        description: 'Deploy the full site or only the two Hexonica Ads privacy files'
+        description: 'Deploy the full site or only two selected Hexonica privacy files'
         required: true
         type: choice
         default: site
         options:
           - site
           - hexonica-ads-privacy
+          - hexonica-rustore-privacy
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -215,6 +216,13 @@ jobs:
               'privacy/hexonica/googleplay-ads/ru.html') "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=hexonica-ads-privacy (two files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'hexonica-rustore-privacy' ]; then
+            FILE_LIST='.github/deploy/hexonica-rustore-privacy-files.txt'
+            diff -u <(printf '%s\n' \
+              'privacy/hexonica/index.html' \
+              'privacy/hexonica/ru.html') "${FILE_LIST}"
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=hexonica-rustore-privacy (two files only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -238,6 +246,12 @@ jobs:
           fi
           if [ "${DEPLOY_SCOPE}" = 'hexonica-ads-privacy' ]; then
             if grep -vEx 'privacy/|privacy/hexonica/|privacy/hexonica/googleplay-ads/|privacy/hexonica/googleplay-ads/(index|ru)\.html' rsync-dry-run.txt; then
+              echo 'ERROR: scoped dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
+          if [ "${DEPLOY_SCOPE}" = 'hexonica-rustore-privacy' ]; then
+            if grep -vEx 'privacy/|privacy/hexonica/|privacy/hexonica/(index|ru)\.html' rsync-dry-run.txt; then
               echo 'ERROR: scoped dry-run targets an unrelated path'
               exit 1
             fi

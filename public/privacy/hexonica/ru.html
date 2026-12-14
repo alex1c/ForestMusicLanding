@@ -3,205 +3,146 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Политика конфиденциальности — Гексоника | ForestMusic</title>
-	<meta
-		name="description"
-		content="Политика конфиденциальности Гексоники (ru.forestmusic.connectcells): локальные сохранения, необязательные AppMetrica и Яндекс Mobile Ads, согласие и контакты."
-	/>
-	<link rel="canonical" href="https://forest-music.ru/privacy/hexonica/ru.html" />
-	<link rel="alternate" hreflang="en" href="https://forest-music.ru/privacy/hexonica/" />
-	<link rel="alternate" hreflang="ru" href="https://forest-music.ru/privacy/hexonica/ru.html" />
-	<link rel="alternate" hreflang="x-default" href="https://forest-music.ru/privacy/hexonica/" />
-	<meta name="theme-color" content="#1f5c3a" />
-	<meta name="robots" content="index,follow" />
-	<meta property="og:type" content="article" />
-	<meta property="og:locale" content="ru_RU" />
-	<meta property="og:url" content="https://forest-music.ru/privacy/hexonica/ru.html" />
-	<meta property="og:site_name" content="ForestMusic" />
-	<meta property="og:title" content="Политика конфиденциальности — Гексоника | ForestMusic" />
-	<meta
-		property="og:description"
-		content="Как Гексоника обрабатывает локальные сохранения и необязательные SDK Яндекса."
-	/>
-	<meta property="og:image" content="https://forest-music.ru/og-image.png" />
-	<link rel="icon" href="/favicon.ico" sizes="any" />
-	<link rel="icon" type="image/png" href="/favicon.png" />
-	<link rel="stylesheet" href="/privacy/privacy.css" />
+	<title>Политика конфиденциальности — Гексоника (RuStore)</title>
+	<style>
+		:root { color-scheme: light; --text:#1a202c; --muted:#4a5568; --accent:#2b6cb0; --bg:#f7fafc; --card:#fff; }
+		body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.6; color:var(--text); background:var(--bg); }
+		main { max-width:720px; margin:0 auto; padding:24px 20px 48px; }
+		h1,h2 { line-height:1.25; } h1 { font-size:1.75rem; margin-bottom:0.25rem; }
+		.meta { color:var(--muted); margin-bottom:1rem; }
+		.langs { display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:1.5rem; font-size:0.95rem; }
+		.langs a { color:var(--accent); } .langs strong { color:var(--text); }
+		section { background:var(--card); border-radius:12px; padding:20px; margin-bottom:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+		a { color:var(--accent); } ul { padding-left:1.25rem; }
+		table { border-collapse:collapse; width:100%; font-size:0.95rem; }
+		th, td { border:1px solid #e2e8f0; padding:6px 8px; text-align:left; vertical-align:top; }
+		.note { color:var(--muted); font-size:0.95rem; }
+		code { font-size:0.9em; }
+	</style>
 </head>
 <body>
-	<a class="skip-link" href="#main">Перейти к содержимому</a>
+	<main>
+		<h1>Политика конфиденциальности</h1>
+		<p class="meta">
+			<strong>Гексоника (Hexonica)</strong> для RuStore (<code>ru.forestmusic.connectcells</code>),
+			версия с рекламой<br />
+			Дата вступления в силу: 14 декабря 2026
+		</p>
+		<p class="langs" aria-label="Язык">
+			<a href="index.html">EN</a>
+			<strong>RU</strong>
+		</p>
 
-	<header class="site-header">
-		<div class="container header-inner">
-			<a class="brand-link" href="/" aria-label="ForestMusic — на главную">
-				<img class="brand-logo" src="/logo-header.png" width="36" height="36" alt="" />
-				<span>ForestMusic</span>
-			</a>
-			<nav class="header-nav" aria-label="Раздел">
-				<a href="/privacy/">Privacy Policies</a>
-				<a href="/privacy/hexonica/ru.html" aria-current="page">Гексоника</a>
-			</nav>
-		</div>
-	</header>
+		<section>
+			<h2>1. Разработчик и контакты</h2>
+			<p>
+				Издатель: ForestMusic (индивидуальный разработчик Алексей Иванов).<br />
+				Сайт: <a href="https://forest-music.ru">https://forest-music.ru</a><br />
+				Вопросы конфиденциальности / поддержка / запросы на удаление:
+				<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>
+			</p>
+			<p class="note">
+				Документ описывает обработку данных приложением и сторонними SDK.
+				Это не юридическая консультация.
+			</p>
+		</section>
 
-	<main id="main" class="page-main">
-		<div class="container">
-			<p class="breadcrumb">
-				<a href="/privacy/">Политики конфиденциальности</a>
-				· Гексоника
-			</p>
-			<h1 class="page-title">Политика конфиденциальности</h1>
-			<p class="meta">
-				Приложение <strong>Гексоника</strong> (Hexonica)<br />
-				Пакет: <code>ru.forestmusic.connectcells</code><br />
-				Дата вступления в силу: 14 октября 2026<br />
-				Применяется к релизам в RuStore и Google Play (где опубликовано).
-			</p>
-			<p class="langs" aria-label="Язык">
-				<a href="./">EN</a>
-				<strong>RU</strong>
-			</p>
+		<section>
+			<h2>2. Данные на вашем устройстве</h2>
+			<p>Игра хранит на устройстве, в частности:</p>
+			<ul>
+				<li>сохранённый прогресс, счёт и уровень;</li>
+				<li>настройки звука, вибрации и языка;</li>
+				<li>факт прохождения обучения;</li>
+				<li>ваш выбор по конфиденциальности (персонализированная реклама, аналитика).</li>
+			</ul>
+			<p>Нет аккаунта пользователя и облачной синхронизации, управляемой разработчиком.
+				Android может создавать системную резервную копию данных приложения в зависимости
+				от настроек устройства. Удаление приложения удаляет локальную копию; системная
+				резервная копия может восстановить её при повторной установке.</p>
+		</section>
 
-			<section class="policy-section">
-				<h2>1. Разработчик и контакты</h2>
-				<p>
-					Издатель: ForestMusic (индивидуальный разработчик Алексей Иванов).<br />
-					Сайт: <a href="https://forest-music.ru">https://forest-music.ru</a><br />
-					Вопросы конфиденциальности / поддержка / запросы на удаление:
+		<section>
+			<h2>3. Реклама — Yandex Mobile Ads</h2>
+			<p>
+				В приложении есть баннеры, редкие полноэкранные объявления между играми и необязательное
+				видео с наградой для «Отмены хода», «Удаления клетки» (выбранной клетки) или
+				«Второго шанса» (освобождения места после конца партии), с учётом игровых лимитов
+				и доступности видео. Рекламу показывает
+				<a href="https://yandex.ru/dev/mobile-ads/" rel="noopener noreferrer" target="_blank">Yandex Mobile Ads</a>.
+				Google AdMob не используется. Версия для RuStore использует собственные рекламные блоки,
+				отдельные от других магазинов.
+			</p>
+			<p>
+				Для показа рекламы SDK может обрабатывать идентификаторы устройства, включая рекламный
+				идентификатор (если Android это позволяет), а также технические данные: IP-адрес,
+				сведения об устройстве и приложении. SDK шифрует данные при передаче. Сроки хранения
+				определяет Яндекс — см. его актуальные материалы о конфиденциальности.
+			</p>
+			<p>
+				<strong>Реклама — часть бесплатной игры.</strong> Отказ от персонализированной рекламы не
+				убирает рекламу. Приложение передаёт ваш выбор персонализации Яндексу; показ зависит
+				от сети и доступности объявлений у провайдера. Приложение не запрашивает GPS или
+				точное местоположение и отключает сбор геолокации устройства в SDK.
+			</p>
+		</section>
+
+		<section>
+			<h2>4. Необязательная аналитика — Яндекс AppMetrica</h2>
+			<p>
+				Если аналитика включена, приложение использует
+				<a href="https://appmetrica.yandex.com/" rel="noopener noreferrer" target="_blank">Яндекс AppMetrica</a>
+				для технических событий (например, запуск приложения, начало игры, повышение уровня,
+				шаги обучения, диагностика показа рекламы) и сведений о сбоях. Содержимое поля,
+				свободный текст, e-mail и учётные записи в события не входят. Аналитика — отдельный выбор:
+				отказ от аналитики не отключает рекламу, а отказ от персонализированной рекламы не
+				отключает аналитику. AppMetrica может определять приблизительную страну по IP-адресу,
+				даже когда сбор геолокации устройства отключён.
+			</p>
+		</section>
+
+		<section>
+			<h2>5. Уведомление и ваш выбор</h2>
+			<p>При первом запуске одноразовое уведомление объясняет рекламу и аналитику.
+				Реклама включена по умолчанию. Персонализация выключена до вашего разрешения;
+				приложение передаёт этот выбор Яндексу. Аналитика включена по умолчанию, её можно
+				выключить отдельно. Оба выбора доступны в <strong>«Настройки → Конфиденциальность»</strong>.
+				Сохранённый отказ важнее значений по умолчанию; отказ от персонализации или аналитики
+				не отключает рекламу и игру без интернета.</p>
+			<p>Версия RuStore не использует Google Play Billing и не запрашивает страну аккаунта
+				Play. Приложение не определяет эти правила через GPS, IP-геолокацию или язык.
+				Ваш выбор хранится локально.</p>
+		</section>
+
+		<section>
+			<h2>6. Хранение и удаление данных</h2>
+			<ul>
+				<li>Локальные данные остаются на устройстве, пока вы не очистите данные приложения или не удалите его.</li>
+				<li>
+					По данным, обработанным Яндексом (AppMetrica / Mobile Ads), напишите на
 					<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>
-				</p>
-				<p class="note">
-					Документ описывает обработку данных приложением и необязательными SDK.
-					Это не юридическая консультация.
-				</p>
-			</section>
+					с просьбой о помощи в удалении. Разработчик ответит и подскажет каналы Яндекса;
+					самостоятельно удалить данные во всех системах Яндекса он не может.
+				</li>
+			</ul>
+		</section>
 
-			<section class="policy-section">
-				<h2>2. Область действия</h2>
-				<p>
-					Политика покрывает Android-игру <strong>Гексоника (Hexonica)</strong>
-					(<code>ru.forestmusic.connectcells</code>) издателя ForestMusic.
-				</p>
-				<p class="note">
-					Другие продукты ForestMusic (например, медицинские дневники) могут иметь
-					отдельные политики, если функциональность отличается.
-				</p>
-			</section>
+		<section>
+			<h2>7. Дети</h2>
+			<p>
+				Гексоника — головоломка для широкой аудитории, она не предназначена для детей младше
+				13 лет (или возраста, установленного в вашей стране). Если вы считаете, что ребёнок
+				передал данные, напишите нам — мы поможем с удалением.
+			</p>
+		</section>
 
-			<section class="policy-section">
-				<h2>3. Локальные игровые данные</h2>
-				<p>На устройстве могут храниться, в частности:</p>
-				<ul>
-					<li>сохранённый прогресс, счёт и уровень;</li>
-					<li>настройки звука и вибрации;</li>
-					<li>факт прохождения обучения;</li>
-					<li>выбор целей конфиденциальности (аналитика / реклама).</li>
-				</ul>
-				<p>
-					Учётная запись не требуется. Облачной синхронизации сохранений у разработчика нет.
-					Удаление приложения удаляет локальные данные приложения на устройстве.
-				</p>
-			</section>
-
-			<section class="policy-section">
-				<h2>4. Необязательная аналитика — AppMetrica</h2>
-				<p>
-					Если вы разрешили аналитику, приложение использует
-					<a href="https://appmetrica.yandex.com/" rel="noopener noreferrer" target="_blank">Яндекс AppMetrica</a>
-					для технических событий использования (открытие, старт партии, слияния, уровень,
-					обучение, диагностика рекламы). Передача геолокации в конфигурации Гексоники
-					отключена. Содержимое поля, свободный текст, e-mail и идентификаторы пользователя
-					в полезную нагрузку событий не отправляются.
-				</p>
-			</section>
-
-			<section class="policy-section">
-				<h2>5. Необязательная реклама — Яндекс Mobile Ads</h2>
-				<p>
-					Если вы разрешили рекламу, приложение использует
-					<a href="https://yandex.ru/dev/mobile-ads/" rel="noopener noreferrer" target="_blank">Яндекс Mobile Ads</a>
-					для баннеров, межстраничной рекламы и вознаграждённого Undo (где включено).
-					Для RuStore и Google Play заданы разные рекламные блоки. Google AdMob не используется.
-				</p>
-				<p>
-					Согласно документации Яндекса для Data Safety, SDK может обрабатывать
-					идентификаторы устройства / рекламы в целях рекламы и маркетинга и шифровать
-					передаваемые данные. Сроки хранения у провайдера мы не выдумываем — см. актуальные
-					материалы Яндекса.
-				</p>
-				<p>
-					В текущей интеграции React Native нет гарантированного режима «только
-					неперсонализированная реклама». Разрешение рекламы может включать персонализацию;
-					отказ блокирует загрузку/показ рекламы Яндекса из приложения.
-				</p>
-			</section>
-
-			<section class="policy-section">
-				<h2>6. Согласие и выбор</h2>
-				<p>
-					В сборке <strong>Google Play</strong> приложение запрашивает независимый выбор для
-					аналитики и рекламы до инициализации этих SDK. Выбор хранится на устройстве и
-					доступен в Настройках. Отказ от необязательных сервисов не блокирует офлайн-игру.
-				</p>
-				<p>
-					В сборке <strong>RuStore</strong> сохраняется прежнее поведение без этого диалога;
-					необязательные SDK могут инициализироваться как в прошлых релизах RuStore.
-				</p>
-			</section>
-
-			<section class="policy-section">
-				<h2>7. Хранение и удаление</h2>
-				<ul>
-					<li>Локальные сохранения и настройки остаются на устройстве до очистки данных или удаления приложения.</li>
-					<li>
-						По данным, обработанным Яндексом после вашего разрешения, напишите на
-						<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>.
-						Разработчик ответит и при необходимости направит к каналам Яндекса.
-						Полностью очистить бэкенды Яндекса самостоятельно разработчик не может.
-					</li>
-				</ul>
-			</section>
-
-			<section class="policy-section">
-				<h2>8. Дети</h2>
-				<p>
-					Гексоника — головоломка для широкой аудитории и не ориентирована на детей
-					как на основную аудиторию. Не используйте необязательные сервисы, если вы не
-					вправе давать согласие по применимому праву.
-				</p>
-			</section>
-
-			<section class="policy-section">
-				<h2>9. Изменения</h2>
-				<p>
-					Политика может обновляться при изменении функций или практики SDK.
-					Дата вступления в силу будет изменена.
-				</p>
-			</section>
-		</div>
+		<section>
+			<h2>8. Изменения</h2>
+			<p>
+				Мы можем обновлять политику при изменении функций или практик SDK. Дата вступления в силу
+				будет изменена; существенные изменения правил согласия повторно показываются в приложении.
+			</p>
+		</section>
 	</main>
-
-	<footer class="site-footer">
-		<div class="container">
-			<div class="footer-grid">
-				<div>
-					<div class="footer-brand">ForestMusic</div>
-					<p class="footer-desc">Android-приложения и разработка под заказ</p>
-				</div>
-				<nav class="footer-nav" aria-label="Навигация в подвале">
-					<a href="/">Главная</a>
-					<a href="/privacy/">Privacy Policies</a>
-					<a href="/privacy/hexonica/">English</a>
-				</nav>
-			</div>
-			<div class="footer-meta">
-				<p>© <span id="y"></span> ForestMusic</p>
-				<p>ForestMusic — зарегистрированный товарный знак.</p>
-			</div>
-		</div>
-	</footer>
-	<script>
-		document.getElementById('y').textContent = String(new Date().getFullYear())
-	</script>
 </body>
 </html>
