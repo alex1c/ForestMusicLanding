@@ -15,6 +15,14 @@ on:
         description: 'Type exactly "deploy" to run production deploy'
         required: true
         type: string
+      scope:
+        description: 'Deploy the full site or only the two Hexonica Ads privacy files'
+        required: true
+        type: choice
+        default: site
+        options:
+          - site
+          - hexonica-ads-privacy
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -177,6 +185,7 @@ jobs:
 
       - name: rsync dist/ (no --delete; exclude server-owned sections)
         env:
+          DEPLOY_SCOPE: ${{ inputs.scope }}
           DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
           DEPLOY_SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
           DEPLOY_DEST_PATH: ${{ secrets.DEPLOY_DEST_PATH }}
@@ -199,6 +208,17 @@ jobs:
             --chmod=D755,F644
             --exclude-from="${EXCLUDE_FROM}"
           )
+          if [ "${DEPLOY_SCOPE}" = 'hexonica-ads-privacy' ]; then
+            FILE_LIST='.github/deploy/hexonica-ads-privacy-files.txt'
+            diff -u <(printf '%s\n' \
+              'privacy/hexonica/googleplay-ads/index.html' \
+              'privacy/hexonica/googleplay-ads/ru.html') "${FILE_LIST}"
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=hexonica-ads-privacy (two files only)'
+          elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
+            echo 'ERROR: unsupported deploy scope'
+            exit 1
+          fi
           # Source must include site paths we publish and media trees we skip.
           test -f dist/index.html
           test -d dist/assets
@@ -215,6 +235,12 @@ jobs:
           if grep -E '^(apps|web|experience|\.well-known)(/|$)' rsync-dry-run.txt; then
             echo "ERROR: dry-run still targets excluded server-owned paths"
             exit 1
+          fi
+          if [ "${DEPLOY_SCOPE}" = 'hexonica-ads-privacy' ]; then
+            if grep -vEx 'privacy/|privacy/hexonica/|privacy/hexonica/googleplay-ads/|privacy/hexonica/googleplay-ads/(index|ru)\.html' rsync-dry-run.txt; then
+              echo 'ERROR: scoped dry-run targets an unrelated path'
+              exit 1
+            fi
           fi
           echo "exclude_check=OK"
           rsync "${RSYNC_OPTS[@]}" \
@@ -245,6 +271,8 @@ jobs:
           check '/privacy/hexonica/ru.html'
           check '/privacy/hexonica/googleplay/'
           check '/privacy/hexonica/googleplay/ru.html'
+          check '/privacy/hexonica/googleplay-ads/'
+          check '/privacy/hexonica/googleplay-ads/ru.html'
           check '/privacy/shiftcalendar/'
           check '/privacy/shiftcalendar/ru.html'
           check '/privacy/knitcounter/'

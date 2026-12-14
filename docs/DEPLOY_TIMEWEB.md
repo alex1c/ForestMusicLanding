@@ -142,3 +142,23 @@ curl -sI https://forest-music.ru/privacy/ | head -n 1
 - Secrets not configured → workflow fails at “Require deploy secrets”
 - Deploy user cannot read SSL vhost or write DocumentRoot / backup dir
 - First production run not executed from this documentation step
+
+## Hexonica Ads privacy only (Phase 5.1)
+
+Use the existing pinned host, SSH secrets, destination validation and backup.
+The `hexonica-ads-privacy` scope restricts rsync with a checked two-file manifest:
+
+- `public/privacy/hexonica/googleplay-ads/index.html`
+- `public/privacy/hexonica/googleplay-ads/ru.html`
+
+Only those files are transferred from `dist/` into the validated DocumentRoot.
+No homepage, RELEASE_SHA.txt, other policies, apps, keys or Apache settings are
+replaced. The normal `site` scope remains the default. The dry-run rejects any
+unrelated transfer. The legacy untracked Stage 2 migration is never used.
+
+```powershell
+gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -f confirm=deploy -f scope=hexonica-ads-privacy -f note=Hexonica-Phase-5.1
+```
+
+After completion verify HTTP 200 and exact HTML hashes for both policy URLs.
+The game repository retains the reviewed source policies and release report.

@@ -1,0 +1,2 @@
+privacy/hexonica/googleplay-ads/index.html
+privacy/hexonica/googleplay-ads/ru.html
