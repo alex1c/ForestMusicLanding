@@ -25,6 +25,7 @@ on:
           - hexonica-ads-privacy
           - hexonica-rustore-privacy
           - autojournal-privacy
+          - nonogram-privacy
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -105,6 +106,10 @@ jobs:
           echo "RELEASE_SHA=${RELEASE_SHA}" >> "${GITHUB_ENV}"
           printf '%s\n' "${RELEASE_SHA}" > dist/RELEASE_SHA.txt
           echo "Built ${RELEASE_SHA}"
+
+      - name: Prepare scoped Nonogram privacy index without publishing other drafts
+        if: inputs.scope == 'nonogram-privacy'
+        run: python3 scripts/prepare-nonogram-privacy-index.py
 
       - name: Require deploy secrets
         env:
@@ -231,6 +236,14 @@ jobs:
               'privacy/autojournal/ru.html') "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=autojournal-privacy (two files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'nonogram-privacy' ]; then
+            FILE_LIST='.github/deploy/nonogram-privacy-files.txt'
+            diff -u <(printf '%s\n' \
+              'privacy/index.html' \
+              'privacy/nonogram/index.html' \
+              'privacy/nonogram/ru.html') "${FILE_LIST}"
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=nonogram-privacy (three files only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -270,6 +283,12 @@ jobs:
               exit 1
             fi
           fi
+          if [ "${DEPLOY_SCOPE}" = 'nonogram-privacy' ]; then
+            if grep -vEx 'privacy/|privacy/index\.html|privacy/nonogram/|privacy/nonogram/(index|ru)\.html' rsync-dry-run.txt; then
+              echo 'ERROR: scoped dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
           echo "exclude_check=OK"
           rsync "${RSYNC_OPTS[@]}" \
             -e "${RSYNC_RSH}" \
@@ -284,6 +303,14 @@ jobs:
           for page in index.html ru.html; do
             url="${PUBLIC_BASE_URL}/privacy/autojournal/${page#index.html}"
             curl -fsS --max-time 30 --retry 2 "$url" | cmp - "dist/privacy/autojournal/$page"
+          done
+
+      - name: Verify deployed Nonogram privacy bytes and index
+        if: inputs.scope == 'nonogram-privacy'
+        run: |
+          set -euo pipefail
+          for path in privacy/index.html privacy/nonogram/index.html privacy/nonogram/ru.html; do
+            curl -fsS --max-time 30 --retry 2 "${PUBLIC_BASE_URL}/${path}" | cmp - "dist/${path}"
           done
 
       - name: Post-deploy HTTP checks

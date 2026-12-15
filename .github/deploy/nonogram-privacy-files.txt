@@ -1,0 +1,3 @@
+privacy/index.html
+privacy/nonogram/index.html
+privacy/nonogram/ru.html

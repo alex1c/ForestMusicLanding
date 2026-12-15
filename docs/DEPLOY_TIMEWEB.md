@@ -162,3 +162,13 @@ gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -
 
 After completion verify HTTP 200 and exact HTML hashes for both policy URLs.
 The game repository retains the reviewed source policies and release report.
+
+## Nonogram privacy publication (Phase 5.2-A)
+
+Scope `nonogram-privacy` uses the existing pinned SSH/DocumentRoot validation, backup, no-delete rsync and concurrency guard. Exactly three allowlisted paths: privacy/index.html, privacy/nonogram/index.html, privacy/nonogram/ru.html. No app-ads.txt, homepage, assets, Apache or other policy transfer.
+
+The local index also includes unpublished Water Sort draft cards. This scope therefore runs `scripts/prepare-nonogram-privacy-index.py`: it verifies current live index bytes against the reviewed `.github/deploy/nonogram-privacy-index-baseline.html` and adds only the Nonogram card. All existing live index bytes remain unchanged; other local drafts remain unpublished. Drift aborts before SSH/deployment. Other scopes keep their existing behavior. Do not rerun this one-time insertion after deployment without reviewing/updating its baseline and idempotency requirements.
+
+`gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -f confirm=deploy -f scope=nonogram-privacy -f note=Nonogram-Phase-5.2-A`
+
+Final step compares exact live HTML bytes with all three staged files. Application-side report retains run URL, source SHA, HTTP/MIME/SHA evidence and app-ads.txt preservation. No GitHub Pages compatibility policy is deployed; Nonogram's app link migrates to this domain (RU ru.html, all other UI languages English).
