@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Политика конфиденциальности — Переливайка (RuStore)</title>
+	<style>
+		:root { color-scheme: light; --text:#1a202c; --muted:#4a5568; --accent:#2b6cb0; --bg:#f7fafc; --card:#fff; }
+		body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.6; color:var(--text); background:var(--bg); }
+		main { max-width:720px; margin:0 auto; padding:24px 20px 48px; }
+		h1,h2 { line-height:1.25; } h1 { font-size:1.75rem; margin-bottom:0.25rem; }
+		.meta { color:var(--muted); margin-bottom:1rem; }
+		.langs { display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:1.5rem; font-size:0.95rem; }
+		.langs a { color:var(--accent); } .langs strong { color:var(--text); }
+		section { background:var(--card); border-radius:12px; padding:20px; margin-bottom:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+		a { color:var(--accent); } ul { padding-left:1.25rem; }
+		.note { color:var(--muted); font-size:0.95rem; }
+		code { font-size:0.9em; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Политика конфиденциальности</h1>
+		<p class="meta">
+			<strong>Переливайка — сортировка воды</strong> для RuStore
+			(<code>com.calculatorplatform.watersort</code>), версия с рекламой<br />
+			Дата вступления в силу: 15 декабря 2026
+		</p>
+		<p class="langs" aria-label="Язык">
+			<a href="index.html">EN</a>
+			<strong>RU</strong>
+			· <a href="googleplay-ads/ru.html">Google Play Ads</a>
+		</p>
+
+		<section>
+			<h2>1. Разработчик и контакты</h2>
+			<p>
+				Издатель: ForestMusic (индивидуальный разработчик Алексей Иванов).<br />
+				Сайт: <a href="https://forest-music.ru">https://forest-music.ru</a><br />
+				Вопросы конфиденциальности / поддержка:
+				<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>
+			</p>
+			<p class="note">
+				Документ описывает обработку данных приложением и сторонними SDK.
+				Это не юридическая консультация.
+			</p>
+		</section>
+
+		<section>
+			<h2>2. Данные на устройстве</h2>
+			<p>Игра хранит на устройстве, например:</p>
+			<ul>
+				<li>прогресс кампании / Free Play / Daily и статистику;</li>
+				<li>настройки звука, вибрации, анимации и режима цветов;</li>
+				<li>прохождение обучения;</li>
+				<li>ваши решения по конфиденциальности (персонализация рекламы, аналитика).</li>
+			</ul>
+			<p>
+				Учётной записи нет, облачной синхронизации разработчика нет.
+				Android может создавать резервную копию локальных данных в зависимости от
+				настроек устройства для этой сборки RuStore. Удаление приложения удаляет
+				локальную копию; системный бэкап может восстановить её при повторной установке.
+			</p>
+		</section>
+
+		<section>
+			<h2>3. Реклама — Yandex Mobile Ads</h2>
+			<p>
+				Приложение показывает баннеры, иногда полноэкранную рекламу между уровнями
+				кампании (с игровыми ограничениями) и необязательное rewarded-видео за пакет
+				подсказок или дополнительную пустую колбу. Реклама предоставляется
+				<a href="https://yandex.ru/dev/mobile-ads/" rel="noopener noreferrer" target="_blank">Yandex Mobile Ads</a>
+				(SDK 8.7.x). Google AdMob не используется. Версия RuStore использует собственные
+				рекламные блоки, отдельно от других магазинов.
+			</p>
+			<p>
+				Для показа рекламы SDK может обрабатывать идентификаторы устройства (включая
+				Advertising ID, если Android это разрешает) и технические данные: IP, сведения об
+				устройстве и приложении. Данные в пути шифруются. Сроки хранения определяет
+				Yandex.
+			</p>
+			<p>
+				<strong>Реклама — часть бесплатной игры.</strong> Отказ от персонализации не
+				отключает рекламу. Выбор передаётся в Yandex (<code>setUserConsent</code>).
+				Приложение не запрашивает GPS и отключает сбор геолокации SDK
+				(<code>setLocationConsent(false)</code>).
+			</p>
+		</section>
+
+		<section>
+			<h2>4. Необязательная аналитика — Yandex AppMetrica</h2>
+			<p>
+				Если аналитика включена, приложение использует
+				<a href="https://appmetrica.yandex.com/" rel="noopener noreferrer" target="_blank">Yandex AppMetrica</a>
+				для технических событий (открытие приложения и экранов, диагностика рекламного
+				фуннела) и диагностики сбоев. Содержимое доски, свободный текст, e-mail и аккаунты
+				в события не входят. Отслеживание Advertising ID в AppMetrica отключено
+				(<code>advIdentifiersTracking: false</code>).
+			</p>
+			<p>
+				Аналитика независима от рекламы: отказ от аналитики не отключает рекламу, отказ от
+				персонализации не отключает аналитику. Аналитика не отправляется автоматически до
+				необходимого согласия или регионального значения по умолчанию; отзыв возможен в
+				настройках.
+			</p>
+		</section>
+
+		<section>
+			<h2>5. Уведомление и ваш выбор</h2>
+			<p>
+				При первом запуске на RuStore показывается однократное уведомление о рекламе.
+				Подтверждение уведомления не является согласием на персонализацию. Персонализация
+				по умолчанию выключена, пока вы не разрешите её в настройках; аналитика следует
+				региональному значению по умолчанию и может быть отключена отдельно. Изменить выбор
+				можно в <strong>Настройки → Конфиденциальность</strong>. Отказ не отключает рекламу
+				и офлайн-игру. Consent=false не считается универсальным юридическим разрешением
+				обходить региональные правила.
+			</p>
+			<p>
+				Версия RuStore не использует Google Play Billing и не запрашивает страну аккаунта
+				Play. GPS, IP-геолокация и язык не используются для выбора этих правил. Решения
+				хранятся локально.
+			</p>
+		</section>
+
+		<section>
+			<h2>6. Хранение и права</h2>
+			<p>
+				Локальные сохранения и настройки можно удалить очисткой данных приложения или
+				удалением приложения. Системный бэкап, если доступен, управляется настройками
+				устройства.
+			</p>
+			<p>
+				В приложении нет механизма индивидуального удаления данных пользователя у Yandex
+				Mobile Ads или AppMetrica. Контакт поддержки — для вопросов по приложению и
+				политике, а не сервис удаления данных SDK. См.
+				<a href="https://yandex.ru/legal/confidential/">политику конфиденциальности Yandex</a>.
+			</p>
+		</section>
+
+		<section>
+			<h2>7. Возрастной рейтинг и аудитория</h2>
+			<p>
+				См. карточку магазина. Декларация Families / целевой аудитории в Google Play —
+				решение владельца в Console и не выбирается этим документом.
+			</p>
+		</section>
+
+		<section>
+			<h2>8. Изменения</h2>
+			<p>
+				Политика может обновляться при изменении функций или практик SDK.
+				Дата вступления в силу указана в начале документа.
+			</p>
+		</section>
+	</main>
+</body>
+</html>

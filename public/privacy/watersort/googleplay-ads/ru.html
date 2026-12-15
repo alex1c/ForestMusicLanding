@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Политика конфиденциальности — Переливайка (Google Play Ads)</title>
+	<style>
+		:root { color-scheme: light; --text:#1a202c; --muted:#4a5568; --accent:#2b6cb0; --bg:#f7fafc; --card:#fff; }
+		body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.6; color:var(--text); background:var(--bg); }
+		main { max-width:720px; margin:0 auto; padding:24px 20px 48px; }
+		h1,h2 { line-height:1.25; } h1 { font-size:1.75rem; margin-bottom:0.25rem; }
+		.meta { color:var(--muted); margin-bottom:1rem; }
+		.langs { display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:1.5rem; font-size:0.95rem; }
+		.langs a { color:var(--accent); } .langs strong { color:var(--text); }
+		section { background:var(--card); border-radius:12px; padding:20px; margin-bottom:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+		a { color:var(--accent); } ul { padding-left:1.25rem; }
+		.note { color:var(--muted); font-size:0.95rem; }
+		code { font-size:0.9em; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Политика конфиденциальности</h1>
+		<p class="meta">
+			<strong>Переливайка — сортировка воды</strong> для Google Play
+			(<code>com.calculatorplatform.watersort</code>), конфигурация с рекламой
+			(<code>GOOGLEPLAY_ADS</code>)<br />
+			Дата вступления в силу: 15 декабря 2026
+		</p>
+		<p class="langs" aria-label="Язык">
+			<a href="index.html">EN</a>
+			<strong>RU</strong>
+			· <a href="../ru.html">RuStore</a>
+		</p>
+
+		<section>
+			<h2>1. Разработчик и контакты</h2>
+			<p>
+				Издатель: ForestMusic (индивидуальный разработчик Алексей Иванов).<br />
+				Сайт: <a href="https://forest-music.ru">https://forest-music.ru</a><br />
+				Вопросы конфиденциальности / поддержка:
+				<a href="mailto:rustore-alex1c@yandex.ru">rustore-alex1c@yandex.ru</a>
+			</p>
+			<p class="note">
+				Политика описывает сборку Google Play с рекламой. Package ID совпадает с RuStore;
+				рекламные блоки магазинов разделены и не должны смешиваться.
+			</p>
+		</section>
+
+		<section>
+			<h2>2. Данные на устройстве</h2>
+			<p>
+				Те же локальные категории, что и у RuStore: прогресс, настройки, обучение и
+				решения по конфиденциальности. Учётной записи и облачной синхронизации
+				разработчика нет.
+			</p>
+			<p>
+				В этой сборке Google Play отключены Android Auto Backup / извлечение данных в
+				облако, чтобы сохранения и решения по privacy оставались на устройстве.
+			</p>
+		</section>
+
+		<section>
+			<h2>3. Реклама — Yandex Mobile Ads</h2>
+			<p>
+				Реклама через Yandex Mobile Ads (SDK 8.7.x): баннеры, interstitial между уровнями
+				(с игровой каденцией) и необязательное rewarded за помощь. AdMob, UMP и медиация
+				не используются. Для Google Play — отдельный набор блоков Yandex; production ID
+				задаёт издатель и не выдумываются в коде до назначения.
+			</p>
+			<p>
+				Персонализация передаётся через <code>setUserConsent</code>. Согласие на
+				геолокацию всегда false. Отказ от персонализации не отключает рекламу.
+			</p>
+		</section>
+
+		<section>
+			<h2>4. Необязательная аналитика — Yandex AppMetrica</h2>
+			<p>
+				Необязательные события AppMetrica, независимые от согласия на рекламу.
+				<code>advIdentifiersTracking</code> выключен. Отправка до необходимого согласия /
+				регионального значения по умолчанию не выполняется; отзыв — в настройках.
+			</p>
+		</section>
+
+		<section>
+			<h2>5. Региональные правила и выбор</h2>
+			<p>
+				Модель ForestMusic availability-first: реклама доступна; UNKNOWN / VPN сами по
+				себе не отключают рекламу. В EEA/UK/CH (+BR) возможен диалог согласия на
+				персонализацию и аналитику. В США — opt-out. Если страна Play Billing недоступна,
+				персонализация и аналитика остаются выключенными до явного разрешения в
+				настройках, реклама продолжает работать. Выбор —
+				<strong>Настройки → Конфиденциальность</strong>.
+			</p>
+			<p>
+				Эфемерный countryCode Play Billing может использоваться только для выбора режима
+				согласия; он не сохраняется и не используется для отключения рекламы.
+			</p>
+		</section>
+
+		<section>
+			<h2>6. Хранение и права</h2>
+			<p>
+				Очистка данных или удаление приложения удаляет локальные сохранения. Механизма
+				удаления данных у SDK Yandex в приложении нет; см.
+				<a href="https://yandex.ru/legal/confidential/">политику Yandex</a>.
+			</p>
+		</section>
+
+		<section>
+			<h2>7. Возрастной рейтинг и аудитория</h2>
+			<p>
+				См. карточку Google Play. Families / целевая аудитория и декларации Data Safety /
+				Advertising ID — решения владельца в Console.
+			</p>
+		</section>
+
+		<section>
+			<h2>8. Изменения</h2>
+			<p>
+				Политика может обновляться при изменении функций или практик SDK.
+				Дата указана в начале документа.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
