@@ -7,7 +7,7 @@ Timeweb Ubuntu/Apache host.
 | --- | --- |
 | Workflow | [`.github/workflows/deploy-timeweb.yml`](../.github/workflows/deploy-timeweb.yml) |
 | Trigger | `workflow_dispatch` only (no push auto-deploy) |
-| Server IP | `188.225.26.192` |
+| Server IP | `185.154.194.26` |
 | SSL vhost file (validation) | `/etc/apache2/sites-available/forest-music.ru-ssl.conf` |
 | Transfer | `rsync -rltz --omit-dir-times --chmod=D755,F644` **without** `--delete` (not `-avz`); excludes `apps/`, `web/`, `experience/`, `.well-known/` |
 
@@ -25,7 +25,7 @@ Repository → Settings → Secrets and variables → Actions:
 
 | Secret | Example / notes |
 | --- | --- |
-| `DEPLOY_SSH_HOST` | Must be `188.225.26.192` (workflow enforces this) |
+| `DEPLOY_SSH_HOST` | Must be `185.154.194.26` (workflow enforces this) |
 | `DEPLOY_SSH_USER` | Deploy Linux user with SSH key auth (prefer non-root if possible) |
 | `DEPLOY_SSH_PRIVATE_KEY` | Full private key PEM (including `BEGIN` / `END` lines). Never commit. |
 | `DEPLOY_DEST_PATH` | Absolute DocumentRoot from the **active** SSL vhost, e.g. `/var/www/forest-music.ru/public` |
@@ -67,7 +67,7 @@ Do **not** create or install keys without owner approval. Outline only:
 
 4. Put the **private** key contents into GitHub secret `DEPLOY_SSH_PRIVATE_KEY`.
 
-5. Host keys for `188.225.26.192` are pinned in
+5. Host keys for `185.154.194.26` are pinned in
    [`.github/deploy/known_hosts`](../.github/deploy/known_hosts).
 
 ---

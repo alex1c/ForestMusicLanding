@@ -48,7 +48,7 @@ jobs:
     env:
       PUBLIC_BASE_URL: https://forest-music.ru
       # Host identity for StrictHostKeyChecking — must match secrets.DEPLOY_SSH_HOST
-      EXPECTED_SSH_HOST: '188.225.26.192'
+      EXPECTED_SSH_HOST: '185.154.194.26'
 
     steps:
       - name: Confirm intentional production deploy
