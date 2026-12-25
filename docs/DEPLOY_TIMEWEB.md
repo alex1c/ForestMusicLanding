@@ -172,3 +172,13 @@ The local index also includes unpublished Water Sort draft cards. This scope the
 `gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -f confirm=deploy -f scope=nonogram-privacy -f note=Nonogram-Phase-5.2-A`
 
 Final step compares exact live HTML bytes with all three staged files. Application-side report retains run URL, source SHA, HTTP/MIME/SHA evidence and app-ads.txt preservation. No GitHub Pages compatibility policy is deployed; Nonogram's app link migrates to this domain (RU ru.html, all other UI languages English).
+
+## Nonogram privacy analytics-default update (scope `nonogram-privacy-update`)
+
+Two files only: `privacy/nonogram/index.html` and `privacy/nonogram/ru.html`, listed in `.github/deploy/nonogram-privacy-update-files.txt`. Dry-run guard rejects any other path; verify step compares live bytes with `dist/`. `privacy/index.html` and other pages are not in scope.
+
+`gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -f confirm=deploy -f scope=nonogram-privacy-update -f note=Nonogram-privacy-analytics-default`
+
+Run [51786043820](https://github.com/alex1c/ForestMusicLanding/actions/runs/51786043820), source `689709a`. Earlier runs `51785427698` (and its rerun) failed at SSH connect to the old IP before any upload.
+
+Timeweb server IP changed to `185.154.194.26`. The ed25519 host key was verified unchanged (`SHA256:rtlbV24…K8s`), so only the address was updated in `known_hosts`, the workflow host check and this doc. The `DEPLOY_SSH_HOST` secret was set to the new address.
