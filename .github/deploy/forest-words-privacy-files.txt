@@ -1,0 +1,4 @@
+privacy/index.html
+privacy/forest-words/index.html
+privacy/forest-words/ru.html
+privacy/forest-words/uz.html

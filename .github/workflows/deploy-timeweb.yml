@@ -27,6 +27,7 @@ on:
           - autojournal-privacy
           - nonogram-privacy
           - nonogram-privacy-update
+          - forest-words-privacy
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -252,6 +253,10 @@ jobs:
               'privacy/nonogram/ru.html') "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=nonogram-privacy-update (two files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'forest-words-privacy' ]; then
+            FILE_LIST='.github/deploy/forest-words-privacy-files.txt'
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=forest-words-privacy (four files only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -303,6 +308,12 @@ jobs:
               exit 1
             fi
           fi
+          if [ "${DEPLOY_SCOPE}" = 'forest-words-privacy' ]; then
+            if grep -vEx 'privacy/|privacy/index\.html|privacy/forest-words/|privacy/forest-words/(index|ru|uz)\.html' rsync-dry-run.txt; then
+              echo 'ERROR: scoped dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
           echo "exclude_check=OK"
           rsync "${RSYNC_OPTS[@]}" \
             -e "${RSYNC_RSH}" \
@@ -332,6 +343,14 @@ jobs:
         run: |
           set -euo pipefail
           for path in privacy/nonogram/index.html privacy/nonogram/ru.html; do
+            curl -fsS --max-time 30 --retry 2 "${PUBLIC_BASE_URL}/${path}" | cmp - "dist/${path}"
+          done
+
+      - name: Verify deployed Forest Words privacy bytes
+        if: inputs.scope == 'forest-words-privacy'
+        run: |
+          set -euo pipefail
+          for path in privacy/index.html privacy/forest-words/index.html privacy/forest-words/ru.html privacy/forest-words/uz.html; do
             curl -fsS --max-time 30 --retry 2 "${PUBLIC_BASE_URL}/${path}" | cmp - "dist/${path}"
           done
 
