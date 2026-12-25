@@ -40,6 +40,10 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | `/privacy/foundation/pl.html` | Foundation Calculator (Polish) |
 | `/privacy/foundation/it.html` | Foundation Calculator (Italian) |
 
+| `/privacy/forest-words/` | Forest Words (English; both store profiles) |
+| `/privacy/forest-words/ru.html` | Forest Words (Russian) |
+| `/privacy/forest-words/uz.html` | Forest Words (Uzbek) |
+
 Do **not** add placeholder policies for apps whose data collection has not been audited.
 
 ## Adding another app (pattern)
