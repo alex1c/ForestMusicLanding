@@ -205,3 +205,8 @@ version rather than silently replacing the bytes used by a published rich block.
 ```powershell
 gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -f confirm=deploy -f scope=ozon-g04-rich-images -f note=Ozon-G04-one-card-rich-pilot
 ```
+
+
+### Ozon jacket rich image only
+
+Scope `ozon-jackets-rich-images` uploads only `media/ozon/zippers/jackets/v1/04_one_two_sliders.png`. Existing G04 images are reused by their SHA-256 and public URLs. No drafts or full-site release is included. The existing server backup, path guard, no-delete rsync and byte/MIME checks apply.

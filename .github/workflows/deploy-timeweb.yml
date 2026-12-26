@@ -29,6 +29,7 @@ on:
           - nonogram-privacy-update
           - forest-words-privacy
           - ozon-g04-rich-images
+          - ozon-jackets-rich-images
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -267,6 +268,12 @@ jobs:
             while IFS= read -r path; do test -f "dist/${path}"; done < "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=ozon-g04-rich-images (three PNG files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'ozon-jackets-rich-images' ]; then
+            FILE_LIST='.github/deploy/ozon-jackets-rich-images-files.txt'
+            diff -u <(printf '%s\n' 'media/ozon/zippers/jackets/v1/04_one_two_sliders.png') "${FILE_LIST}"
+            test -f dist/media/ozon/zippers/jackets/v1/04_one_two_sliders.png
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=ozon-jackets-rich-images (one PNG file only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -330,6 +337,12 @@ jobs:
               exit 1
             fi
           fi
+          if [ "${DEPLOY_SCOPE}" = 'ozon-jackets-rich-images' ]; then
+            if grep -vEx 'media/|media/ozon/|media/ozon/zippers/|media/ozon/zippers/jackets/|media/ozon/zippers/jackets/v1/|media/ozon/zippers/jackets/v1/04_one_two_sliders\.png' rsync-dry-run.txt; then
+              echo 'ERROR: scoped jackets rich dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
           echo "exclude_check=OK"
           rsync "${RSYNC_OPTS[@]}" \
             -e "${RSYNC_RSH}" \
@@ -387,8 +400,20 @@ jobs:
             echo 'ozon_rich_images_checks=PASS'
           } | tee ozon-g04-rich-images-checks.txt
 
+      - name: Verify deployed Ozon jackets PNG bytes and MIME
+        if: inputs.scope == 'ozon-jackets-rich-images'
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          trap 'rm -f "${body}"' EXIT
+          path='media/ozon/zippers/jackets/v1/04_one_two_sliders.png'
+          mime="$(curl -fsS --max-time 30 -o "${body}" -w '%{content_type}' "${PUBLIC_BASE_URL}/${path}")"
+          test "${mime}" = 'image/png'
+          cmp "${body}" "dist/${path}"
+          sha256sum "dist/${path}" | tee ozon-jackets-rich-images-checks.txt
+
       - name: Post-deploy HTTP checks
-        if: inputs.scope != 'ozon-g04-rich-images'
+        if: inputs.scope != 'ozon-g04-rich-images' && inputs.scope != 'ozon-jackets-rich-images'
         run: |
           set -euo pipefail
           base="${PUBLIC_BASE_URL}"
@@ -469,4 +494,5 @@ jobs:
             validate-backup-report.txt
             rsync-dry-run.txt
             ozon-g04-rich-images-checks.txt
+            ozon-jackets-rich-images-checks.txt
           if-no-files-found: warn
