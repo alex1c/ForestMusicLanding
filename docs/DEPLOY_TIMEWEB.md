@@ -210,3 +210,8 @@ gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -
 ### Ozon jacket rich image only
 
 Scope `ozon-jackets-rich-images` uploads only `media/ozon/zippers/jackets/v1/04_one_two_sliders.png`. Existing G04 images are reused by their SHA-256 and public URLs. No drafts or full-site release is included. The existing server backup, path guard, no-delete rsync and byte/MIME checks apply.
+
+
+### Ozon metal/special rich illustrations
+
+Scope `ozon-metal-special-rich-images` publishes only the two allowlisted warm-finish and water-resistant PNGs. Existing images are reused by SHA-256. The unverified nickel palette and ambiguous concealed/reverse illustration are excluded, as are drafts. Existing backup, no-delete rsync and byte/MIME checks remain active.
