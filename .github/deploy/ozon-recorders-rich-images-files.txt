@@ -1,0 +1,3 @@
+media/ozon/recorders/v1/01_recorder_choice.png
+media/ozon/recorders/v1/02_german_baroque.png
+media/ozon/recorders/v1/03_six_eight_holes.png
