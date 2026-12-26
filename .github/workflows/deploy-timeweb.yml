@@ -31,6 +31,7 @@ on:
           - ozon-g04-rich-images
           - ozon-jackets-rich-images
           - ozon-metal-special-rich-images
+          - ozon-remaining-rich-image
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -281,6 +282,12 @@ jobs:
             while IFS= read -r path; do test -f "dist/${path}"; done < "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=ozon-metal-special-rich-images (two PNG files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'ozon-remaining-rich-image' ]; then
+            FILE_LIST='.github/deploy/ozon-remaining-rich-image-files.txt'
+            diff -u <(printf '%s\n' 'media/ozon/zippers/rich-library/v1/10_bags_pockets.png') "${FILE_LIST}"
+            test -f dist/media/ozon/zippers/rich-library/v1/10_bags_pockets.png
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=ozon-remaining-rich-image (one PNG only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -353,6 +360,12 @@ jobs:
           if [ "${DEPLOY_SCOPE}" = 'ozon-metal-special-rich-images' ]; then
             if grep -vEx 'media/|media/ozon/|media/ozon/zippers/|media/ozon/zippers/rich-library/|media/ozon/zippers/rich-library/v1/|media/ozon/zippers/rich-library/v1/(05_metal_warm_finishes|08_water_resistant)\.png' rsync-dry-run.txt; then
               echo 'ERROR: scoped rich-library dry-run targets unrelated paths'
+              exit 1
+            fi
+          fi
+          if [ "${DEPLOY_SCOPE}" = 'ozon-remaining-rich-image' ]; then
+            if grep -vEx 'media/|media/ozon/|media/ozon/zippers/|media/ozon/zippers/rich-library/|media/ozon/zippers/rich-library/v1/|media/ozon/zippers/rich-library/v1/10_bags_pockets\.png' rsync-dry-run.txt; then
+              echo 'ERROR: remaining rich dry-run targets unrelated paths'
               exit 1
             fi
           fi
@@ -440,8 +453,20 @@ jobs:
             done < .github/deploy/ozon-metal-special-rich-images-files.txt
           } | tee ozon-metal-special-rich-images-checks.txt
 
+      - name: Verify deployed remaining Ozon rich PNG
+        if: inputs.scope == 'ozon-remaining-rich-image'
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          trap 'rm -f "${body}"' EXIT
+          path='media/ozon/zippers/rich-library/v1/10_bags_pockets.png'
+          mime="$(curl -fsS --max-time 30 -o "${body}" -w '%{content_type}' "${PUBLIC_BASE_URL}/${path}")"
+          test "${mime}" = 'image/png'
+          cmp "${body}" "dist/${path}"
+          sha256sum "dist/${path}" | tee ozon-remaining-rich-image-checks.txt
+
       - name: Post-deploy HTTP checks
-        if: inputs.scope != 'ozon-g04-rich-images' && inputs.scope != 'ozon-jackets-rich-images' && inputs.scope != 'ozon-metal-special-rich-images'
+        if: inputs.scope != 'ozon-g04-rich-images' && inputs.scope != 'ozon-jackets-rich-images' && inputs.scope != 'ozon-metal-special-rich-images' && inputs.scope != 'ozon-remaining-rich-image'
         run: |
           set -euo pipefail
           base="${PUBLIC_BASE_URL}"
@@ -524,4 +549,5 @@ jobs:
             ozon-g04-rich-images-checks.txt
             ozon-jackets-rich-images-checks.txt
             ozon-metal-special-rich-images-checks.txt
+            ozon-remaining-rich-image-checks.txt
           if-no-files-found: warn

@@ -215,3 +215,8 @@ Scope `ozon-jackets-rich-images` uploads only `media/ozon/zippers/jackets/v1/04_
 ### Ozon metal/special rich illustrations
 
 Scope `ozon-metal-special-rich-images` publishes only the two allowlisted warm-finish and water-resistant PNGs. Existing images are reused by SHA-256. The unverified nickel palette and ambiguous concealed/reverse illustration are excluded, as are drafts. Existing backup, no-delete rsync and byte/MIME checks remain active.
+
+
+### Remaining Ozon rich image
+
+Scope `ozon-remaining-rich-image` publishes only `media/ozon/zippers/rich-library/v1/10_bags_pockets.png`. Shared assets are reused by SHA-256; the rejected nickel palette and drafts are excluded. Existing backup, no-delete rsync, path guard and byte/MIME verification remain active.
