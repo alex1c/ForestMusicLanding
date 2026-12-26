@@ -220,3 +220,8 @@ Scope `ozon-metal-special-rich-images` publishes only the two allowlisted warm-f
 ### Remaining Ozon rich image
 
 Scope `ozon-remaining-rich-image` publishes only `media/ozon/zippers/rich-library/v1/10_bags_pockets.png`. Shared assets are reused by SHA-256; the rejected nickel palette and drafts are excluded. Existing backup, no-delete rsync, path guard and byte/MIME verification remain active.
+
+
+### Drumstick rich infographics
+
+Scope `ozon-drumsticks-rich-images` publishes only the three allowlisted PNGs under `media/ozon/drumsticks/v1/`. Existing backup, no-delete rsync, dry-run path guard and exact byte/MIME verification remain active. No drafts or other site content is deployed.

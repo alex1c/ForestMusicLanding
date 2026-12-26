@@ -1,0 +1,3 @@
+media/ozon/drumsticks/v1/01_sizes.png
+media/ozon/drumsticks/v1/02_maple_oak.png
+media/ozon/drumsticks/v1/03_wear.png
