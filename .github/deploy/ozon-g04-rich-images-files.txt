@@ -1,0 +1,3 @@
+media/ozon/zippers/g04/v1/01_zipper_constructions.png
+media/ozon/zippers/g04/v1/02_use_cases.png
+media/ozon/zippers/g04/v1/03_standard_reverse.png

@@ -182,3 +182,26 @@ Two files only: `privacy/nonogram/index.html` and `privacy/nonogram/ru.html`, li
 Run [51786043820](https://github.com/alex1c/ForestMusicLanding/actions/runs/51786043820), source `689709a`. Earlier runs `51785427698` (and its rerun) failed at SSH connect to the old IP before any upload.
 
 Timeweb server IP changed to `185.154.194.26`. The ed25519 host key was verified unchanged (`SHA256:rtlbV24…K8s`), so only the address was updated in `known_hosts`, the workflow host check and this doc. The `DEPLOY_SSH_HOST` secret was set to the new address.
+
+
+## Ozon G04 rich-content images only
+
+Scope `ozon-g04-rich-images` publishes exactly three PNG assets from
+`public/media/ozon/zippers/g04/v1/`. The checked file list is
+`.github/deploy/ozon-g04-rich-images-files.txt`.
+
+It keeps the existing pinned SSH host, secret handling, DocumentRoot validation,
+remote backup, concurrency guard and no-delete rsync. The dry-run rejects every
+unrelated transfer. Homepage, app assets, privacy policies, RELEASE_SHA.txt,
+other media, Apache and DNS are not transferred or changed by this scope.
+Only the three image URLs are checked for PNG MIME and byte equality with dist;
+the other scopes retain their existing HTTP checks.
+
+These are shared explanatory illustrations, not photographs of a particular
+zipper. Product gallery images and Ozon product data are not managed by this
+repository. The images are versioned at v1; publish later revisions under a new
+version rather than silently replacing the bytes used by a published rich block.
+
+```powershell
+gh workflow run deploy-timeweb.yml --repo alex1c/ForestMusicLanding --ref main -f confirm=deploy -f scope=ozon-g04-rich-images -f note=Ozon-G04-one-card-rich-pilot
+```

@@ -16,7 +16,7 @@ on:
         required: true
         type: string
       scope:
-        description: 'Deploy the full site or only the selected privacy files'
+        description: 'Deploy site or exact allowlisted privacy/media files'
         required: true
         type: choice
         default: site
@@ -28,6 +28,7 @@ on:
           - nonogram-privacy
           - nonogram-privacy-update
           - forest-words-privacy
+          - ozon-g04-rich-images
       note:
         description: 'Optional operator note (not used by the script)'
         required: false
@@ -257,6 +258,15 @@ jobs:
             FILE_LIST='.github/deploy/forest-words-privacy-files.txt'
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=forest-words-privacy (four files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'ozon-g04-rich-images' ]; then
+            FILE_LIST='.github/deploy/ozon-g04-rich-images-files.txt'
+            diff -u <(printf '%s\n' \
+              'media/ozon/zippers/g04/v1/01_zipper_constructions.png' \
+              'media/ozon/zippers/g04/v1/02_use_cases.png' \
+              'media/ozon/zippers/g04/v1/03_standard_reverse.png') "${FILE_LIST}"
+            while IFS= read -r path; do test -f "dist/${path}"; done < "${FILE_LIST}"
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=ozon-g04-rich-images (three PNG files only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -314,6 +324,12 @@ jobs:
               exit 1
             fi
           fi
+          if [ "${DEPLOY_SCOPE}" = 'ozon-g04-rich-images' ]; then
+            if grep -vEx 'media/|media/ozon/|media/ozon/zippers/|media/ozon/zippers/g04/|media/ozon/zippers/g04/v1/|media/ozon/zippers/g04/v1/(01_zipper_constructions|02_use_cases|03_standard_reverse)\.png' rsync-dry-run.txt; then
+              echo 'ERROR: scoped rich-images dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
           echo "exclude_check=OK"
           rsync "${RSYNC_OPTS[@]}" \
             -e "${RSYNC_RSH}" \
@@ -354,7 +370,25 @@ jobs:
             curl -fsS --max-time 30 --retry 2 "${PUBLIC_BASE_URL}/${path}" | cmp - "dist/${path}"
           done
 
+      - name: Verify deployed Ozon G04 PNG bytes and MIME
+        if: inputs.scope == 'ozon-g04-rich-images'
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          trap 'rm -f "${body}"' EXIT
+          {
+            while IFS= read -r path; do
+              mime="$(curl -fsS --max-time 30 --retry 2 -o "${body}" -w '%{content_type}' "${PUBLIC_BASE_URL}/${path}")"
+              test "${mime}" = 'image/png'
+              cmp "${body}" "dist/${path}"
+              sha256sum "dist/${path}"
+              echo "verified=${path} MIME=${mime} exact_bytes=OK"
+            done < .github/deploy/ozon-g04-rich-images-files.txt
+            echo 'ozon_rich_images_checks=PASS'
+          } | tee ozon-g04-rich-images-checks.txt
+
       - name: Post-deploy HTTP checks
+        if: inputs.scope != 'ozon-g04-rich-images'
         run: |
           set -euo pipefail
           base="${PUBLIC_BASE_URL}"
@@ -434,4 +468,5 @@ jobs:
           path: |
             validate-backup-report.txt
             rsync-dry-run.txt
+            ozon-g04-rich-images-checks.txt
           if-no-files-found: warn
