@@ -1,0 +1,5 @@
+media/ozon/musical-accessories/v1/01_soundhole_cover.png
+media/ozon/musical-accessories/v1/02_fretboard_stickers.png
+media/ozon/musical-accessories/v1/04_repair_kit.png
+media/ozon/musical-accessories/v1/05_bridge_selection.png
+media/ozon/musical-accessories/v1/06_strap_buttons_locks.png
