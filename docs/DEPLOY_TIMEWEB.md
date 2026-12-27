@@ -255,3 +255,8 @@ Scope `ozon-guitar-tuners-rich-images` deploys only six allowlisted PNGs under `
 ### Musical accessory rich infographics
 
 Scope `ozon-musical-accessories-rich-images` deploys only five allowlisted PNGs under `media/ozon/musical-accessories/v1/`. No drafts, site release or deletion. Existing backup, rsync dry-run path checks and exact MIME/byte checks remain enabled.
+
+
+### Musical accessory rich infographics
+
+Scope `ozon-jewelry-stage1-rich-images` deploys only four allowlisted PNGs under `media/ozon/jewelry-common/v1/`. No drafts, site release or deletion. Existing backup, rsync dry-run path checks and exact MIME/byte checks remain enabled.

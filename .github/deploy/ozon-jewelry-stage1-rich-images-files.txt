@@ -1,0 +1,4 @@
+media/ozon/jewelry-common/v1/jewelry_care.png
+media/ozon/jewelry-common/v1/jewelry_storage.png
+media/ozon/jewelry-common/v1/ring_adjustable.png
+media/ozon/jewelry-common/v1/ring_size.png
