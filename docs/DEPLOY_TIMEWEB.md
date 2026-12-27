@@ -235,3 +235,8 @@ Scope `ozon-recorders-rich-images` publishes only the three allowlisted PNGs und
 ### Tuning key rich infographics
 
 Scope `ozon-tuning-keys-rich-images` publishes only the four allowlisted PNGs under `media/ozon/tuning-keys/v1/`. Existing backup, no-delete rsync, dry-run path guard and exact byte/MIME verification remain active. No drafts or other site content is deployed.
+
+
+### Bag bottom rich infographics
+
+Scope `ozon-bag-bottoms-rich-images` publishes only the three allowlisted PNGs under `media/ozon/bag-bottoms/v1/`. Existing backup, no-delete rsync, dry-run path guard and exact byte/MIME verification remain active. No drafts or other site content is deployed.

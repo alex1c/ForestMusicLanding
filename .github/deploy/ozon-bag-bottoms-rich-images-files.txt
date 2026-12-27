@@ -1,0 +1,3 @@
+media/ozon/bag-bottoms/v1/01_shape.png
+media/ozon/bag-bottoms/v1/02_yarn.png
+media/ozon/bag-bottoms/v1/03_crochet.png
