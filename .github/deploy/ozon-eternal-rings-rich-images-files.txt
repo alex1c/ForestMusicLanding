@@ -1,0 +1,3 @@
+media/ozon/eternal-classic-rings/v1/01_size.png
+media/ozon/eternal-classic-rings/v1/02_width.png
+media/ozon/eternal-classic-rings/v1/03_care.png
