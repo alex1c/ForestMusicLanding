@@ -1,0 +1,6 @@
+media/ozon/guitar-tuners/v1/01_instruments.png
+media/ozon/guitar-tuners/v1/02_layout.png
+media/ozon/guitar-tuners/v1/03_measure_single.png
+media/ozon/guitar-tuners/v1/04_measure_plate.png
+media/ozon/guitar-tuners/v1/05_mechanisms.png
+media/ozon/guitar-tuners/v1/06_ratio.png
