@@ -33,6 +33,7 @@ on:
           - ozon-metal-special-rich-images
           - ozon-remaining-rich-image
           - ozon-jewelry-stage1-rich-images
+          - ozon-jewelry-stage2-rich-images
           - ozon-musical-accessories-rich-images
           - ozon-guitar-tuners-rich-images
           - ozon-eternal-rings-rich-images
@@ -344,6 +345,12 @@ jobs:
             while IFS= read -r path; do test -f "dist/${path}"; done < "${FILE_LIST}"
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=ozon-jewelry-stage1-rich-images (four approved PNGs only)'
+          elif [ "${DEPLOY_SCOPE}" = 'ozon-jewelry-stage2-rich-images' ]; then
+            FILE_LIST='.github/deploy/ozon-jewelry-stage2-rich-images-files.txt'
+            diff -u <(printf '%s\n' 'media/ozon/earrings-common/v1/ear_size.png') "${FILE_LIST}"
+            test -f 'dist/media/ozon/earrings-common/v1/ear_size.png'
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=ozon-jewelry-stage2-rich-images (one approved PNG only)'
           elif [ "${DEPLOY_SCOPE:-site}" != 'site' ]; then
             echo 'ERROR: unsupported deploy scope'
             exit 1
@@ -470,6 +477,12 @@ jobs:
           if [ "${DEPLOY_SCOPE}" = 'ozon-jewelry-stage1-rich-images' ]; then
             if grep -vEx 'media/|media/ozon/|media/ozon/jewelry-common/|media/ozon/jewelry-common/v1/|media/ozon/jewelry-common/v1/(jewelry_care|jewelry_storage|ring_adjustable|ring_size)\.png' rsync-dry-run.txt; then
               echo 'ERROR: musical accessory scope contains unrelated targets'
+              exit 1
+            fi
+          fi
+          if [ "${DEPLOY_SCOPE}" = 'ozon-jewelry-stage2-rich-images' ]; then
+            if grep -vEx 'media/|media/ozon/|media/ozon/earrings-common/|media/ozon/earrings-common/v1/|media/ozon/earrings-common/v1/ear_size\.png' rsync-dry-run.txt; then
+              echo 'ERROR: stage2 scope contains unrelated targets'
               exit 1
             fi
           fi
@@ -673,8 +686,19 @@ jobs:
             sha256sum "dist/${path}" | tee -a ozon-jewelry-stage1-rich-images-checks.txt
           done < .github/deploy/ozon-jewelry-stage1-rich-images-files.txt
 
+      - name: Verify jewelry stage2 size PNG
+        if: inputs.scope == 'ozon-jewelry-stage2-rich-images'
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          trap 'rm -f "${body}"' EXIT
+          mime="$(curl -fsS --max-time 30 -o "${body}" -w '%{content_type}' "${PUBLIC_BASE_URL}/media/ozon/earrings-common/v1/ear_size.png")"
+          test "${mime}" = 'image/png'
+          cmp "${body}" 'dist/media/ozon/earrings-common/v1/ear_size.png'
+          sha256sum 'dist/media/ozon/earrings-common/v1/ear_size.png' | tee ozon-jewelry-stage2-rich-images-checks.txt
+
       - name: Post-deploy HTTP checks
-        if: inputs.scope != 'ozon-g04-rich-images' && inputs.scope != 'ozon-jackets-rich-images' && inputs.scope != 'ozon-metal-special-rich-images' && inputs.scope != 'ozon-remaining-rich-image' && inputs.scope != 'ozon-eternal-rings-rich-images' && inputs.scope != 'ozon-jewelry-stage1-rich-images' && inputs.scope != 'ozon-musical-accessories-rich-images' && inputs.scope != 'ozon-guitar-tuners-rich-images' && inputs.scope != 'ozon-bag-bottoms-rich-images' && inputs.scope != 'ozon-tuning-keys-rich-images' && inputs.scope != 'ozon-recorders-rich-images' && inputs.scope != 'ozon-drumsticks-rich-images'
+        if: inputs.scope != 'ozon-g04-rich-images' && inputs.scope != 'ozon-jackets-rich-images' && inputs.scope != 'ozon-metal-special-rich-images' && inputs.scope != 'ozon-remaining-rich-image' && inputs.scope != 'ozon-eternal-rings-rich-images' && inputs.scope != 'ozon-jewelry-stage1-rich-images' && inputs.scope != 'ozon-jewelry-stage2-rich-images' && inputs.scope != 'ozon-musical-accessories-rich-images' && inputs.scope != 'ozon-guitar-tuners-rich-images' && inputs.scope != 'ozon-bag-bottoms-rich-images' && inputs.scope != 'ozon-tuning-keys-rich-images' && inputs.scope != 'ozon-recorders-rich-images' && inputs.scope != 'ozon-drumsticks-rich-images'
         run: |
           set -euo pipefail
           base="${PUBLIC_BASE_URL}"
@@ -760,6 +784,7 @@ jobs:
             ozon-remaining-rich-image-checks.txt
             ozon-eternal-rings-rich-images-checks.txt
             ozon-jewelry-stage1-rich-images-checks.txt
+            ozon-jewelry-stage2-rich-images-checks.txt
             ozon-musical-accessories-rich-images-checks.txt
             ozon-guitar-tuners-rich-images-checks.txt
             ozon-bag-bottoms-rich-images-checks.txt
