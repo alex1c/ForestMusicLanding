@@ -28,6 +28,7 @@ on:
           - nonogram-privacy
           - nonogram-privacy-update
           - forest-words-privacy
+          - mylearn-privacy
           - ozon-g04-rich-images
           - ozon-jackets-rich-images
           - ozon-metal-special-rich-images
@@ -115,6 +116,8 @@ jobs:
           test -f dist/privacy/foundation/tr.html
           test -f dist/privacy/foundation/pl.html
           test -f dist/privacy/foundation/it.html
+          test -f dist/privacy/mylearn/index.html
+          test -f dist/privacy/mylearn/ru.html
           test -f dist/privacy/privacy.css
           test -f dist/privacy/fonts/manrope-latin-400-normal.woff2
           test -d dist/assets
@@ -271,6 +274,14 @@ jobs:
             FILE_LIST='.github/deploy/forest-words-privacy-files.txt'
             RSYNC_OPTS+=(--files-from="${FILE_LIST}")
             echo 'deploy_scope=forest-words-privacy (four files only)'
+          elif [ "${DEPLOY_SCOPE}" = 'mylearn-privacy' ]; then
+            FILE_LIST='.github/deploy/mylearn-privacy-files.txt'
+            diff -u <(printf '%s\n' \
+              'privacy/index.html' \
+              'privacy/mylearn/index.html' \
+              'privacy/mylearn/ru.html') "${FILE_LIST}"
+            RSYNC_OPTS+=(--files-from="${FILE_LIST}")
+            echo 'deploy_scope=mylearn-privacy (three files only)'
           elif [ "${DEPLOY_SCOPE}" = 'ozon-g04-rich-images' ]; then
             FILE_LIST='.github/deploy/ozon-g04-rich-images-files.txt'
             diff -u <(printf '%s\n' \
@@ -415,6 +426,12 @@ jobs:
               exit 1
             fi
           fi
+          if [ "${DEPLOY_SCOPE}" = 'mylearn-privacy' ]; then
+            if grep -vEx 'privacy/|privacy/index\.html|privacy/mylearn/|privacy/mylearn/(index|ru)\.html' rsync-dry-run.txt; then
+              echo 'ERROR: scoped dry-run targets an unrelated path'
+              exit 1
+            fi
+          fi
           if [ "${DEPLOY_SCOPE}" = 'ozon-g04-rich-images' ]; then
             if grep -vEx 'media/|media/ozon/|media/ozon/zippers/|media/ozon/zippers/g04/|media/ozon/zippers/g04/v1/|media/ozon/zippers/g04/v1/(01_zipper_constructions|02_use_cases|03_standard_reverse)\.png' rsync-dry-run.txt; then
               echo 'ERROR: scoped rich-images dry-run targets an unrelated path'
@@ -536,6 +553,14 @@ jobs:
         run: |
           set -euo pipefail
           for path in privacy/index.html privacy/forest-words/index.html privacy/forest-words/ru.html privacy/forest-words/uz.html; do
+            curl -fsS --max-time 30 --retry 2 "${PUBLIC_BASE_URL}/${path}" | cmp - "dist/${path}"
+          done
+
+      - name: Verify deployed MyLearn privacy bytes
+        if: inputs.scope == 'mylearn-privacy'
+        run: |
+          set -euo pipefail
+          for path in privacy/index.html privacy/mylearn/index.html privacy/mylearn/ru.html; do
             curl -fsS --max-time 30 --retry 2 "${PUBLIC_BASE_URL}/${path}" | cmp - "dist/${path}"
           done
 
@@ -766,6 +791,8 @@ jobs:
           check '/privacy/foundation/tr.html'
           check '/privacy/foundation/pl.html'
           check '/privacy/foundation/it.html'
+          check '/privacy/mylearn/'
+          check '/privacy/mylearn/ru.html'
           check '/privacy/privacy.css'
           # Soft signal for fonts / footer (fail if CSS check already failed).
           check '/privacy/fonts/manrope-latin-400-normal.woff2'

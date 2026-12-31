@@ -44,6 +44,9 @@ unchanged. Apache can serve nested URLs directly (no React Router).
 | `/privacy/forest-words/ru.html` | Forest Words (Russian) |
 | `/privacy/forest-words/uz.html` | Forest Words (Uzbek) |
 
+| `/privacy/mylearn/` | Student Planner: Timetable / Моя учёба (English; both store profiles) |
+| `/privacy/mylearn/ru.html` | Моя учёба (Russian) |
+
 Do **not** add placeholder policies for apps whose data collection has not been audited.
 
 ## Adding another app (pattern)
